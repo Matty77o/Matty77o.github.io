@@ -7,8 +7,8 @@
 <link rel="canonical" href="https://matty77o.github.io/lemy/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Lemy: Calorie &amp; Step Buddy"><meta property="og:locale" content="en_GB">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lemy: Calorie & Step Buddy", "operatingSystem": "Android 8.0 or newer", "applicationCategory": "HealthApplication", "description": "A UK-first calorie, steps and weight app for Android with UK foods and barcodes, GPS walks, weight trends, a report for your GP, and Lemy the leopard cub.", "url": "https://matty77o.github.io/lemy/", "image": "https://matty77o.github.io/lemy/img/og.jpg", "downloadUrl": "https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@type": "Person", "name": "Matthew Wood"}}</script>
-<meta name="description" content="Lemy: Calorie & Step Buddy is a UK-first calorie, activity and wellbeing app for Android. UK foods and barcodes, steps, GPS walks, weight trends, a report for your GP, and Lemy the leopard cub.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lemy: Calorie & Step Buddy", "operatingSystem": "Android 8.0 or newer", "applicationCategory": "HealthApplication", "description": "A free UK calorie counter and step tracker for Android, with UK foods and barcodes, help in supermarket and takeaway apps, weight trends, a report for your GP, and Lemy the leopard cub.", "url": "https://matty77o.github.io/lemy/", "image": "https://matty77o.github.io/lemy/img/og.jpg", "downloadUrl": "https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@type": "Person", "name": "Matthew Wood"}}</script>
+<meta name="description" content="Lemy: Calorie &amp; Step Buddy is a free UK calorie counter and step tracker for Android. UK foods and barcodes, help in your supermarket and takeaway apps, weight trends, a report for your GP, and a leopard cub on your side.">
 <meta property="og:title" content="Lemy: Calorie &amp; Step Buddy">
 <meta property="og:description" content="Calories, steps and water, with UK foods built in and a leopard cub on your side.">
 <meta property="og:image" content="https://matty77o.github.io/lemy/img/og.jpg">
@@ -222,7 +222,9 @@ p{margin:0 0 1em;max-width:60ch}
 /* Calorie calculator */
 .calc{padding:100px 0}
 .calc .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:36px;align-items:start}
-.form{background:var(--paper);border-radius:32px;padding:30px}
+.form{background:var(--paper);border-radius:32px;padding:30px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.form .wide{grid-column:1/-1}
+@media (max-width:600px){.form{grid-template-columns:1fr}}
 .field{margin:0 0 22px;border:0;padding:0}
 .field > label,.field legend{display:block;font-weight:700;margin-bottom:8px}
 .seg{display:inline-flex;background:var(--mist);border-radius:999px;padding:4px;gap:2px}
@@ -309,6 +311,81 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   .ring .fill{stroke-dashoffset:var(--to)}
   .chip{opacity:1;transform:none}
 }
+
+/* ===== Redesign: one tabbed showcase instead of a long scroll ===== */
+.head{max-width:760px}
+.head .lead,.calc .lead{font-size:1.2rem;color:var(--ink2);margin:14px 0 0}
+/* At a glance */
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.proof .wrap>div{padding:26px 22px;border-left:1px solid var(--line)}
+.proof .wrap>div:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font:800 1.35rem var(--display);letter-spacing:-0.02em}
+.proof span{display:block;color:var(--ink2);font-size:.95rem;margin-top:4px;line-height:1.4}
+@media (max-width:860px){.proof .wrap{grid-template-columns:1fr 1fr}.proof .wrap>div{padding:18px 16px}.proof .wrap>div:nth-child(odd){border-left:0;padding-left:0}.proof .wrap>div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* Features */
+.showcase{padding:96px 0 88px}
+.ftabs{display:flex;gap:6px;margin:36px 0 0;padding:6px;background:var(--paper);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:0 0 auto;border:0;background:transparent;color:var(--ink2);font:700 1rem var(--body);padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.ftabs button:hover{color:var(--ink)}
+.ftabs button[aria-selected="true"]{background:var(--btn);color:var(--btnText)}
+.ftabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fpanels{margin-top:28px;background:var(--paper);border-radius:36px;overflow:hidden}
+.fpanel{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:56px 0 0 56px}
+.fpanel[hidden]{display:none}
+.fpanel:not([hidden]) .ftext{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.ftext{padding-bottom:56px}
+.ftext h3{font:800 clamp(1.8rem,3.6vw,2.6rem)/1.08 var(--display);letter-spacing:-0.03em;margin:0}
+.ftext .lead{font-size:1.15rem;color:var(--ink2);margin:16px 0 0;max-width:46ch}
+.fphone{align-self:end;padding-right:56px}
+.fphone .phone{max-width:300px;margin:0 auto;border-radius:36px 36px 0 0;padding-bottom:0}
+.fphone .phone .screen{border-radius:30px 30px 0 0;aspect-ratio:540/900}
+.fphone .dots{display:none}
+.fine{font-size:.85rem;color:var(--ink2);margin-top:18px}
+.fpanel .nextfeast{background:var(--mist)}
+@media (max-width:860px){
+  .fpanel{grid-template-columns:1fr;gap:28px;padding:32px 24px 0}
+  .ftext{padding-bottom:0}
+  .fphone{padding-right:0}
+  .fphone .phone{max-width:250px}
+  .ftabs{width:auto;margin-left:-18px;margin-right:-18px;border-radius:0;padding:6px 18px;background:transparent}
+  .ftabs button{background:var(--paper)}
+}
+/* Lemy: three small cards */
+.lemy-more{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.lemy-more figure{margin:0;background:#FFF6E6;border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.lemy-more img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.lemy-more figcaption{padding:18px 20px 22px;font-size:.95rem;line-height:1.45;color:#3C3F57}
+.lemy-more b{display:block;font:800 1.15rem var(--display);color:#17192B;margin-bottom:4px}
+@media (max-width:860px){.lemy-more{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.lemy-more::-webkit-scrollbar{display:none}.lemy-more figure{scroll-snap-align:start}}
+/* About */
+.about{padding:96px 0}
+.about .wrap{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:start;max-width:980px}
+.mono{width:96px;height:96px;border-radius:50%;background:var(--amber);color:#17192B;display:grid;place-items:center;font:800 2rem var(--display);letter-spacing:-0.02em;position:sticky;top:110px}
+.story h2{margin-bottom:22px}
+.story p{font-size:1.15rem;line-height:1.65;color:var(--ink);margin:0 0 18px;max-width:62ch}
+.sign{margin-top:28px!important;font-size:1rem!important;color:var(--ink2)!important}
+.sign b{display:block;font:800 1.25rem var(--display);color:var(--ink)}
+@media (max-width:700px){.about .wrap{grid-template-columns:1fr;gap:22px}.mono{width:72px;height:72px;font-size:1.5rem;position:static}}
+/* Privacy and FAQ side by side */
+.good{padding:24px 0 96px}
+.good .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
+.privacy-card{background:var(--deep);color:#fff;border-radius:36px;padding:40px;position:sticky;top:96px}
+.privacy-card h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:8px}
+.plist div{padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.plist div:first-child{border-top:0}
+.plist h3{color:var(--amber);font-size:1.15rem;margin:0 0 6px}
+.plist p{color:#C9CCE0;margin:0;font-size:.98rem}
+.plist a{color:#9DB8FF}
+.good .faq{padding:0}
+.good .faq h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:8px 0 20px}
+.good .faq details{max-width:none}
+@media (max-width:860px){.good .wrap{grid-template-columns:1fr}.privacy-card{position:static;padding:28px}}
+/* Calmer spacing everywhere */
+.lemyband{padding:88px 0}.calc{padding:88px 0}.plans{padding:88px 0}.final{padding:96px 0 72px}
+@media (max-width:600px){.showcase,.about{padding:64px 0}.good{padding:8px 0 64px}.lemyband,.calc,.plans{padding:64px 0}.final{padding:72px 0 56px}}
 </style>
 </head>
 <body>
@@ -319,7 +396,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#DCE1EE" stroke-width="5"/><circle cx="16" cy="16" r="12" fill="none" stroke="#23B26D" stroke-width="5" stroke-linecap="round" stroke-dasharray="56 100" transform="rotate(-90 16 16)"/></svg>
       Lemy
     </a>
-    <nav aria-label="Sections"><a href="#tour">Look inside</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Free and Plus</a><a href="#privacy">Privacy</a></nav>
+    <nav aria-label="Sections"><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
     <a class="btn small" href="https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk" data-get>Download</a>
   </div>
 </header>
@@ -332,7 +409,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <p class="sub">Calories, steps and water with UK foods built in, and Lemy, a leopard cub who cheers you on and nags you off the sofa.</p>
       <div class="ctas">
         <a class="btn" href="https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk" data-get>Download for Android</a>
-        <a class="btn light" href="#tour">Look inside</a>
+        <a class="btn light" href="#features">See what it does</a>
       </div>
       <p class="note">Free. Android 8 or newer.<span data-apk-only> Downloads the app straight away; coming to Google Play.</span></p>
     </div>
@@ -392,109 +469,48 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </section>
 
-<div class="spots" aria-hidden="true"></div>
-
-<section class="strip" id="tour" aria-labelledby="tour-h">
-  <div class="wrap strip-head">
-    <h2 id="tour-h">Have a look around</h2>
-    <div class="strip-ctrl">
-      <button class="round" type="button" data-dir="-1" aria-label="Previous screen">‹</button>
-      <button class="round" type="button" data-dir="1" aria-label="Next screen">›</button>
-    </div>
-  </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="App screens">
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-diary.webp" alt="The Diary: a week strip, calories and macros, and breakfast logged" loading="lazy"></div></div><figcaption>Your diary<small>Everything for the day in one place</small></figcaption></figure>
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-add-food.webp" alt="Adding food: search UK foods, scan a barcode or enter a label" loading="lazy"></div></div><figcaption>Add food fast<small>UK foods, barcodes and labels</small></figcaption></figure>
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-move.webp" alt="Move: steps ring, GPS walk, dance workout and today's workouts" loading="lazy"></div></div><figcaption>Move<small>Steps, walks and workouts</small></figcaption></figure>
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-progress.webp" alt="Progress: weight chart with trend line and forecast to your goal" loading="lazy"></div></div><figcaption>Progress<small>A trend that ignores water weight</small></figcaption></figure>
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-dark-today.webp" alt="Today in dark mode: calorie ring with protein, water and steps rings" loading="lazy"></div></div><figcaption>Today, after dark<small>Follows your phone's theme</small></figcaption></figure>
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-dark-world-recipes.webp" alt="Recipe ideas from Turkish, Scottish, Indian and other cuisines" loading="lazy"></div></div><figcaption>Recipe ideas<small>Turkish, Scottish, Indian and more</small></figcaption></figure>
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-cravings.webp" alt="Snack games: Snack Match, Fruit Pop, Catch the Drops, Whack-a-Lemy and more" loading="lazy"></div></div><figcaption>Snack games<small>Something to do instead of the biscuits</small></figcaption></figure>
-    <figure class="shot"><div class="phone"><div class="screen"><img class="on" src="img/screen-lemy.webp" alt="Lemy's page: design your Lemy and friendship level" loading="lazy"></div></div><figcaption>Lemy's corner<small>Design, level up and show off</small></figcaption></figure>
-  </div>
-</section>
-
-
-<section class="day" aria-labelledby="day-h">
+<div class="proof" aria-label="At a glance">
   <div class="wrap">
-    <div>
-      <h2 id="day-h">A day with Lemy.</h2>
-      <p class="intro">From the first cup of tea to the last check-in, here's how it fits round a normal day.</p>
-      <ol class="steps" id="steps"><li data-screen="diary"><time>8:02</time><h3>Breakfast, logged in seconds</h3><p>Scan the porridge, or copy yesterday's. Your calories for the day update straight away.</p><div class="inline"><div class="phone"><div class="screen"><img src="img/screen-diary.webp" alt="The diary with calories, macros and breakfast logged" loading="lazy" class="on"></div></div></div></li><li data-screen="move"><time>11:30</time><h3>Out for a walk</h3><p>Lemy notices you've gone out and records the walk with GPS. Steps count towards today's budget.</p><div class="inline"><div class="phone"><div class="screen"><img src="img/screen-move.webp" alt="Move: steps ring, GPS walk and workouts" loading="lazy" class="on"></div></div></div></li><li data-screen="lock-1-locked"><time>14:10</time><h3>Lemy pinches your phone</h3><p>An hour on the sofa? The exercise lock asks for a quick set of jumping jacks, counted by the camera, then hands your phone back.</p><div class="inline"><div class="phone"><div class="screen"><img src="img/screen-lock-1-locked.webp" alt="The exercise lock asking for jumping jacks, counted by the camera" loading="lazy" class="on"></div></div></div></li><li data-screen="takeaway"><time>18:45</time><h3>Takeaway night, planned</h3><p>Fancy a curry? Plan it in and Lemy balances the rest of the day around it, so it still counts as a good day.</p><div class="inline"><div class="phone"><div class="screen"><img src="img/screen-takeaway.webp" alt="Takeaway nights: plan a takeaway and save up for it" loading="lazy" class="on"></div></div></div></li><li data-screen="progress"><time>21:30</time><h3>See it adding up</h3><p>Your trend weight heads for your goal, and Lemy's little story tells you how the day went.</p><div class="inline"><div class="phone"><div class="screen"><img src="img/screen-progress.webp" alt="Weight trend chart heading towards the goal" loading="lazy" class="on"></div></div></div></li></ol>
-    </div>
-    <div class="sticky" aria-hidden="true"><div class="phone"><div class="screen" id="dayscreen"><img src="img/screen-diary.webp" alt="The diary with calories, macros and breakfast logged" data-step="diary" class="on" loading="lazy"><img src="img/screen-move.webp" alt="Move: steps ring, GPS walk and workouts" data-step="move" loading="lazy"><img src="img/screen-lock-1-locked.webp" alt="The exercise lock asking for jumping jacks, counted by the camera" data-step="lock-1-locked" loading="lazy"><img src="img/screen-takeaway.webp" alt="Takeaway nights: plan a takeaway and save up for it" data-step="takeaway" loading="lazy"><img src="img/screen-progress.webp" alt="Weight trend chart heading towards the goal" data-step="progress" loading="lazy"></div></div></div>
+    <div><b>UK foods</b><span>Supermarket products and barcodes</span></div>
+    <div><b>14 apps</b><span>Lemy helps in your shop and takeaway apps</span></div>
+    <div><b>No account</b><span>Your diary stays on your phone</span></div>
+    <div><b>Free</b><span>Everything you need, with Plus for extras</span></div>
   </div>
-</section>
+</div>
 
-<section class="feature" aria-labelledby="f1">
+<section class="showcase" id="features" aria-labelledby="feat-h">
   <div class="wrap">
-    <div class="text">
-      <h2 id="f1">Logging that doesn't feel like homework.</h2>
-      <p class="lead">Built around what's actually in UK cupboards, so the thing you ate is usually already there.</p>
-      <ul class="ticks">
-        <li>Search UK foods and supermarket products, or scan the barcode</li>
-        <li>Copy yesterday's breakfast, or a whole day, in a tap</li>
-        <li>Plan tomorrow, build a shopping list and see what you've got in</li>
-        <li>Takeaway night? Plan around it instead of giving up on the day</li>
-      </ul>
+    <div class="head">
+      <h2 id="feat-h">Everything for losing weight, in one place.</h2>
+      <p class="lead">Pick a part of the app to see it.</p>
     </div>
-    <div class="pair">
-      <div class="pw"><div class="phone" data-cycle><div class="screen"><img src="img/screen-diary.webp" alt="The diary with calories, macros and breakfast logged" loading="lazy" class="on"><img src="img/screen-dark-diary.webp" alt="The diary in dark mode" loading="lazy"></div></div></div>
-      <div class="pw"><div class="phone" data-cycle><div class="screen"><img src="img/screen-takeaway.webp" alt="Takeaway nights: plan a takeaway and save up for it" loading="lazy" class="on"><img src="img/screen-meal-plan.webp" alt="The week's meal plan with an imported plan" loading="lazy"><img src="img/screen-shopping.webp" alt="The shopping list" loading="lazy"><img src="img/screen-food-insights.webp" alt="Food insights: calories per day and where they came from" loading="lazy"></div></div></div>
+    <div class="ftabs" role="tablist" aria-label="Parts of the app"><button type="button" role="tab" id="t-food" aria-controls="p-food" aria-selected="true">Food</button><button type="button" role="tab" id="t-shops" aria-controls="p-shops" aria-selected="false" tabindex="-1">Shops and takeaways</button><button type="button" role="tab" id="t-move" aria-controls="p-move" aria-selected="false" tabindex="-1">Move</button><button type="button" role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button type="button" role="tab" id="t-gp" aria-controls="p-gp" aria-selected="false" tabindex="-1">Your GP</button><button type="button" role="tab" id="t-feast" aria-controls="p-feast" aria-selected="false" tabindex="-1">Feast days</button></div>
+    <div class="fpanels">
+      <article class="fpanel" id="p-food" role="tabpanel" aria-labelledby="t-food">
+        <div class="ftext"><h3>Logging that doesn't feel like homework.</h3><p class="lead">Built round what's actually in UK cupboards, so the thing you ate is usually already there.</p><ul class="ticks"><li>Search UK foods and supermarket products, or scan the barcode</li><li>Copy yesterday's breakfast, or a whole day, in one tap</li><li>Recipes, a meal planner and a shopping list that knows what you've got in</li></ul></div>
+        <div class="fphone"><div class="phone" data-cycle><div class="screen"><img src="img/screen-diary.webp" alt="The diary with calories, macros and breakfast logged" loading="lazy" class="on"><img src="img/screen-add-food.webp" alt="Adding food: search UK foods, scan a barcode or enter a label" loading="lazy"><img src="img/screen-meal-plan.webp" alt="The week's meal plan" loading="lazy"></div></div></div>
+      </article>
+      <article class="fpanel" id="p-shops" role="tabpanel" aria-labelledby="t-shops" hidden>
+        <div class="ftext"><h3>Lemy comes shopping with you.</h3><p class="lead">Open your supermarket or takeaway app and Lemy pops out to help. Tap them on a product and they'll find lighter versions of the same thing, from real UK product data.</p><ul class="ticks"><li>Supermarkets: Sainsbury's, Tesco, Asda, Morrisons, Waitrose, Ocado, M&amp;S, Iceland, Co-op, Aldi and Lidl</li><li>Takeaways: Uber Eats, Deliveroo and Just Eat, with the lightest mains on the menu</li><li>Takeaway night planned? The rest of the day bends round it</li></ul><p class="fine">Shop and app names belong to their owners. Lemy isn't connected to or endorsed by them.</p></div>
+        <div class="fphone"><div class="phone" data-cycle><div class="screen"><img src="img/screen-takeaway.webp" alt="Takeaway nights: plan a takeaway and save up for it" loading="lazy" class="on"><img src="img/screen-shopping.webp" alt="The shopping list" loading="lazy"></div></div></div>
+      </article>
+      <article class="fpanel" id="p-move" role="tabpanel" aria-labelledby="t-move" hidden>
+        <div class="ftext"><h3>Get off the sofa. Lemy's watching.</h3><p class="lead">Your targets move with what you eat and drink, and Lemy makes sure the moving actually happens.</p><ul class="ticks"><li>Steps, GPS walks and workouts, with Health Connect if you use it</li><li>An hourly move alarm that only goes off when you're at home</li><li>The exercise lock: squats before scrolling, counted by your camera</li></ul></div>
+        <div class="fphone"><div class="phone" data-cycle><div class="screen"><img src="img/screen-move.webp" alt="Move: steps ring, GPS walk and workouts" loading="lazy" class="on"><img src="img/screen-lock-1-locked.webp" alt="The exercise lock asking for jumping jacks" loading="lazy"><img src="img/screen-dance.webp" alt="Dance workouts to follow" loading="lazy"></div></div></div>
+      </article>
+      <article class="fpanel" id="p-progress" role="tabpanel" aria-labelledby="t-progress" hidden>
+        <div class="ftext"><h3>See that it's working.</h3><p class="lead">Scales bounce around. Lemy shows the trend underneath, so one salty dinner doesn't ruin your week.</p><ul class="ticks"><li>Trend weight and a forecast to your goal</li><li>How much of the change was likely fat, not water</li><li>Patterns in your eating, sleep, steps and mood</li></ul></div>
+        <div class="fphone"><div class="phone" data-cycle><div class="screen"><img src="img/screen-progress.webp" alt="Weight trend heading towards the goal" loading="lazy" class="on"><img src="img/screen-insights.webp" alt="Lemy's insights" loading="lazy"><img src="img/screen-food-insights.webp" alt="Food insights" loading="lazy"></div></div></div>
+      </article>
+      <article class="fpanel" id="p-gp" role="tabpanel" aria-labelledby="t-gp" hidden>
+        <div class="ftext"><h3>A report your GP can actually use.</h3><p class="lead">Weight, food and activity on a few clean pages. Show it on your phone in the appointment, or email the PDF.</p><ul class="ticks"><li>A clear summary page, then the detail</li><li>Show it full screen on your phone, page by page</li><li>One report a month free, unlimited with Plus</li></ul></div>
+        <div class="fphone"><div class="phone"><div class="screen"><img src="img/screen-report.webp" alt="The report for your GP" loading="lazy" class="on"></div></div></div>
+      </article>
+      <article class="fpanel" id="p-feast" role="tabpanel" aria-labelledby="t-feast" hidden>
+        <div class="ftext"><h3>Christmas off. Properly.</h3><p class="lead">On feast days Lemy takes the day off with you: no calories, no logging, no nagging.</p><ul class="ticks"><li>Set from your religion and region: Christmas, Eid, Diwali, Passover, Burns Night and more</li><li>Afterwards, a gentle way back over a couple of weeks</li><li>No punishment for enjoying yourself</li></ul><div class="nextfeast" id="nextFeast" aria-live="polite"><div class="days">·</div><div><b>Next feast day</b><span></span></div></div><ul class="soon" id="soonList" aria-label="Coming up after that"></ul></div>
+        <div class="fphone"><div class="phone"><div class="screen"><img src="img/screen-feast-lockout.webp" alt="Happy Boxing Day: Lemy's having the day off too" loading="lazy" class="on"></div></div></div>
+      </article>
     </div>
-  </div>
-</section>
-
-<section class="feature flip" aria-labelledby="f2">
-  <div class="wrap">
-    <div class="text">
-      <h2 id="f2">Get off the sofa. Lemy's watching.</h2>
-      <p class="lead">Your targets move with what you eat and drink, and Lemy makes sure the moving actually happens.</p>
-      <ul class="ticks">
-        <li>Steps, GPS walks and workouts, with Health Connect if you use it</li>
-        <li>An hourly move alarm that only goes off when you're at home</li>
-        <li>The exercise lock: Lemy locks your phone until you've done your squats, counted by the camera on your phone</li>
-        <li>Want a day off? Take a break, or earn one</li>
-      </ul>
-    </div>
-    <div class="pair">
-      <div class="pw"><div class="phone" data-cycle><div class="screen"><img src="img/screen-move.webp" alt="Move: steps ring, GPS walk and workouts" loading="lazy" class="on"><img src="img/screen-dance.webp" alt="Dance workouts to follow" loading="lazy"><img src="img/screen-strength.webp" alt="A general fitness plan" loading="lazy"></div></div></div>
-      <div class="pw"><div class="phone"><div class="screen"><img src="img/screen-lock-1-locked.webp" alt="The exercise lock asking for jumping jacks, counted by the camera" loading="lazy" class="on"></div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="feature" aria-labelledby="f3">
-  <div class="wrap">
-    <div class="text">
-      <h2 id="f3">See that it's working.</h2>
-      <p class="lead">Scales bounce around. Lemy shows the trend underneath, so one salty dinner doesn't ruin your week.</p>
-      <ul class="ticks">
-        <li>Trend weight, a forecast to your goal and how much was likely fat</li>
-        <li>Patterns in your eating, sleep, steps and mood</li>
-        <li>A report for your GP: show it on your phone or email the PDF</li>
-      </ul>
-    </div>
-    <div class="pair">
-      <div class="pw"><div class="phone"><div class="screen"><img src="img/screen-progress.webp" alt="Weight trend chart heading towards the goal" loading="lazy" class="on"></div></div></div>
-      <div class="pw"><div class="phone" data-cycle><div class="screen"><img src="img/screen-insights.webp" alt="Lemy's insights with stories and suggestions" loading="lazy" class="on"><img src="img/screen-habits.webp" alt="Habits ticked off through the day" loading="lazy"><img src="img/screen-achievements.webp" alt="Achievements" loading="lazy"></div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="feature flip" aria-labelledby="f4">
-  <div class="wrap">
-    <div class="text">
-      <h2 id="f4">Christmas off. Properly.</h2>
-      <p class="lead">On feast days Lemy takes the day off with you: no calories, no logging, no nagging.</p>
-      <ul class="ticks">
-        <li>Set from your religion and region: Christmas, Eid, Diwali, Passover, Burns Night and more</li>
-        <li>Afterwards, a gentle way back over a couple of weeks. No punishment</li>
-      </ul>
-      <div class="nextfeast" id="nextFeast" aria-live="polite"><div class="days">·</div><div><b>Next feast day</b><span></span></div></div>
-      <ul class="soon" id="soonList" aria-label="Coming up after that"></ul>
-    </div>
-    <div class="solo"><div class="phone"><div class="screen"><img class="on" src="img/screen-feast-lockout.webp" alt="Happy Boxing Day screen: Lemy's having the day off too" loading="lazy"></div></div></div>
   </div>
 </section>
 
@@ -521,14 +537,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         </div>
       </div>
     </div>
-    <div class="booths" aria-label="Photo booth backdrops">
-      <img src="img/booth-0.webp" alt="Lemy in the cave" loading="lazy"><img src="img/booth-1.webp" alt="Lemy in the park" loading="lazy"><img src="img/booth-2.webp" alt="Lemy at the beach" loading="lazy"><img src="img/booth-3.webp" alt="Lemy at the gym" loading="lazy"><img src="img/booth-4.webp" alt="Lemy in the kitchen" loading="lazy">
-      <img src="img/booth-5.webp" alt="Lemy on a snowy night" loading="lazy"><img src="img/booth-6.webp" alt="Lemy at a party" loading="lazy"><img src="img/booth-7.webp" alt="Lemy in the city at dusk" loading="lazy"><img src="img/booth-8.webp" alt="Lemy in the Highlands" loading="lazy"><img src="img/booth-9.webp" alt="Lemy in space" loading="lazy">
-    </div>
-    <div class="lemy-extra">
-      <figure><div class="gif"><img src="img/lemy-showoff.gif" alt="Animated Lemy in a witch hat and hoodie, renamed Biscuit" loading="lazy"></div><figcaption>Show off your Lemy<small>Share an animated GIF. Find the name tag and call them whatever you like.</small></figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img class="on" src="img/screen-reveal-3-reward.webp" alt="A reward box opening: Treat day unlocked" loading="lazy"></div></div><figcaption>Rewards you earn<small>Treat days, lock skips and more, for real streaks</small></figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img class="on" src="img/screen-toybox-2-end.webp" alt="Lemy pulling finds out of a toy chest" loading="lazy"></div></div><figcaption>Finds in the toy chest<small>New outfits for the days you really put the work in</small></figcaption></figure>
+    <div class="lemy-more">
+      <figure><img src="img/lemy-showoff.gif" alt="Animated Lemy in a witch hat and hoodie, renamed Biscuit" loading="lazy"><figcaption><b>Show off your Lemy</b>Share an animated GIF, and find the name tag to call them whatever you like.</figcaption></figure>
+      <figure><img src="img/booth-8.webp" alt="Lemy in the Highlands photo booth" loading="lazy"><figcaption><b>Photo booth</b>Ten backdrops, from the cave to the Highlands, as Lemy levels up.</figcaption></figure>
+      <figure><img src="img/booth-6.webp" alt="Lemy at a party" loading="lazy"><figcaption><b>Rewards you earn</b>Treat days, lock skips and new outfits, for real streaks.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -557,10 +569,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <div class="field"><label for="activity">Your day</label>
           <select id="activity" name="activity"><option value="0.10">Mostly sitting</option><option value="0.20" selected>Mix of sitting and standing</option><option value="0.30">On my feet most of the day</option><option value="0.40">Physical or manual work</option></select>
         </div>
-        <div class="field"><label for="steps">Steps on a normal day: <span id="stepsOut">6,000 steps</span></label>
+        <div class="field wide"><label for="steps">Steps on a normal day: <span id="stepsOut">6,000 steps</span></label>
           <input id="steps" name="steps" type="range" min="1000" max="20000" step="500" value="6000">
         </div>
-        <div class="field"><label for="pace">How fast</label>
+        <div class="field wide"><label for="pace">How fast</label>
           <select id="pace" name="pace"><option value="0.25">Gentle (about ½ lb a week)</option><option value="0.5" selected>Steady (about 1 lb a week)</option><option value="0.75">Faster (about 1½ lb a week)</option></select>
           <p class="hint">Lemy keeps it safe however fast you pick.</p>
         </div>
@@ -613,26 +625,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </section>
 
-<section class="privacy" id="privacy" aria-labelledby="priv-h">
+
+<section class="about" id="about" aria-labelledby="about-h">
   <div class="wrap">
-    <h2 id="priv-h">Your diary stays on your phone.</h2>
-    <div class="cols">
-      <div><h3>No account</h3><p>There's no Lemy server and nothing to sign up for. What you log is stored on your phone, and you can delete it all in one go.</p></div>
-      <div><h3>Never sold</h3><p>Nothing you log is sold or used for adverts. Any adverts are never personalised, and there are none for under-18s or anyone with eating-disorder history.</p></div>
-      <div><h3>Safety comes first</h3><p>Safety features are never behind a paywall. Lemy isn't a medical device and never gives medication doses. <a href="https://github.com/Matty77o/Lemy/blob/main/PRIVACY.md">Read the privacy policy</a>.</p></div>
+    <div class="mono" aria-hidden="true">MW</div>
+    <div class="story">
+      <h2 id="about-h">Why I made Lemy.</h2>
+      <p>It started with weighing my daughter. On the scales at home, you weigh yourself first, write it down, then step back on with her in your arms and take one from the other. Out of curiosity I put my own number into the NHS BMI calculator, and there it was: I'd tipped into overweight without even noticing.</p>
+      <p>So I went looking for an app. The ones that did what I wanted were free to download and then wanted a subscription before they'd do anything useful. The rest didn't know what was in a UK cupboard, couldn't cope with a Friday takeaway, and treated one bad day like failure.</p>
+      <p>So I built the one I wanted. UK food, honest numbers, a leopard cub to keep me going, and everything you need to lose weight free. It started as something for me and my family. Now it's for anyone who's stood on the scales and got a surprise.</p>
+      <p class="sign"><b>Matthew Wood</b>Made Lemy, in Aberdeen</p>
     </div>
   </div>
 </section>
 
-<section class="faq" aria-labelledby="faq-h">
+<section class="good" id="faq" aria-labelledby="priv-h">
   <div class="wrap">
-    <h2 id="faq-h">Questions people ask.</h2>
-    <details><summary>Is Lemy free?</summary><p>Yes. Logging, targets, steps, workouts, the leopard cub and every safety feature are free. Lemy Plus adds extras like the meal planner and removes adverts.</p></details>
+    <div class="privacy-card" id="privacy">
+      <h2 id="priv-h">Your diary stays on your phone.</h2>
+      <div class="plist">
+      <div><h3>No account</h3><p>There's no Lemy server and nothing to sign up for. What you log is stored on your phone, and you can delete it all in one go.</p></div>
+      <div><h3>Never sold</h3><p>Nothing you log is sold or used for adverts. Any adverts are never personalised, and there are none for under-18s or anyone with eating-disorder history.</p></div>
+      <div><h3>Safety comes first</h3><p>Safety features are never behind a paywall. Lemy isn't a medical device and never gives medication doses. <a href="https://github.com/Matty77o/Lemy/blob/main/PRIVACY.md">Read the privacy policy</a>.</p></div>
+    </div>
+    </div>
+    <div class="faq">
+      <h2 id="faq-h">Questions people ask.</h2>
+      <details><summary>Is Lemy free?</summary><p>Yes. Logging, targets, steps, workouts, the leopard cub and every safety feature are free. Lemy Plus adds extras like the meal planner and removes adverts.</p></details>
 <details><summary>Where's my data kept?</summary><p>On your phone. There's no account and no Lemy server. You can make an encrypted backup if you want one, and delete everything in one go.</p></details>
 <details><summary>Does it work with Samsung Health or Google Fit?</summary><p>Yes, through Health Connect. Lemy can read your steps, workouts, weight and sleep, and save what you log back.</p></details>
+<details><summary>Which shops does Lemy work in?</summary><p>Sainsbury's, Tesco, Asda, Morrisons, Waitrose, Ocado, M&amp;S, Iceland, Co-op, Aldi and Lidl, plus Uber Eats, Deliveroo and Just Eat. You turn Lemy on once in your phone's settings, and they only read the screen in those apps.</p></details>
 <details><summary>Is it only for UK food?</summary><p>It's built UK-first, with UK supermarket products and UK label rules, but barcodes work for anything on Open Food Facts.</p></details>
 <details><summary>When will it be on Google Play?</summary><p>Soon. Until then you can download it from GitHub, and it'll move to Google Play without losing anything.</p></details>
 <details><summary>Is it medical advice?</summary><p>No. Lemy isn't a medical device and never tells you what medicine to take. Always follow your doctor's advice.</p></details>
+    </div>
   </div>
 </section>
 
@@ -707,19 +733,14 @@ const PLAY_URL = '';
     new IntersectionObserver(e => live = e[0].isIntersecting, { threshold: .4 }).observe(ph);
     if (!reduce) setInterval(() => { if (live && !held && !document.hidden) go((n + 1) % imgs.length); }, 3600);
   });
-  // A day with Lemy: swap the sticky phone's screen as each time of day reaches the middle of the window
-  const dayImgs = [...document.querySelectorAll('#dayscreen img')];
-  const steps = [...document.querySelectorAll('#steps li')];
-  const dayObs = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    steps.forEach(li => li.classList.toggle('now', li === e.target));
-    dayImgs.forEach(im => im.classList.toggle('on', im.dataset.step === e.target.dataset.screen));
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(li => dayObs.observe(li));
-
-  // Screen strip arrows
-  const rail = document.getElementById('rail');
-  document.querySelectorAll('.round').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.dir * 286, behavior: reduce ? 'auto' : 'smooth' })));
+  // Feature tabs: click, or arrow keys along the row
+  const ftabs = [...document.querySelectorAll('.ftabs [role=tab]')];
+  const pick = t => { ftabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); };
+  ftabs.forEach((t, n) => { t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); const nt = ftabs[(n + d + ftabs.length) % ftabs.length]; pick(nt); nt.focus(); } }); });
 
   // Build-a-Lemy
   const L = window.LEMY;
