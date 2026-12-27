@@ -304,7 +304,7 @@ input[type=range]{width:100%;accent-color:var(--ring);height:30px}
 .final p{margin:0 auto 30px}
 .final .ctas{justify-content:center}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:.95rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -477,10 +477,52 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   .faq summary::after{right:20px}
   h2{font-size:clamp(1.9rem,8.5vw,2.3rem)}
 }
+
+/* Example report */
+.paper-stack{position:relative;display:block;width:100%;max-width:340px;aspect-ratio:1190/1300;margin:0 auto;border:0;background:none;padding:0;cursor:zoom-in}
+.paper-stack img{position:absolute;left:8%;width:80%;border-radius:10px;box-shadow:0 18px 40px -18px rgba(23,25,43,.5);background:#fff;transition:transform .35s ease}
+.paper-stack img:nth-child(1){transform:rotate(7deg) translate(12%,4%)}
+.paper-stack img:nth-child(2){transform:rotate(-5deg) translate(-8%,2%)}
+.paper-stack img:nth-child(3){transform:none;top:0}
+.paper-stack:hover img:nth-child(1){transform:rotate(10deg) translate(18%,5%)}
+.paper-stack:hover img:nth-child(2){transform:rotate(-8deg) translate(-14%,3%)}
+.paper-stack .look{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);white-space:nowrap;background:var(--btn);color:var(--btnText);font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.paper-stack:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:12px}
+.fpanel#p-gp .fphone{align-self:center;padding-bottom:40px}
+.viewer{border:0;padding:0;width:min(820px,100vw);max-width:100vw;max-height:100dvh;height:min(96dvh,1100px);background:var(--mist);color:var(--ink);border-radius:24px;display:none;flex-direction:column}
+.viewer[open]{display:flex}
+.viewer::backdrop{background:rgba(10,12,22,.75)}
+.vbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.vclose{border:0;background:var(--paper);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.vpages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 16px;scrollbar-width:none}
+.vpages::-webkit-scrollbar{display:none}
+.vpages img{flex:0 0 100%;scroll-snap-align:center;object-fit:contain;height:100%;width:100%;background:#fff;border-radius:8px}
+.vnav{display:flex;gap:10px;padding:12px 16px 6px}
+.vnav .btn{flex:1}
+.vnote{font-size:.85rem;color:var(--ink2);padding:0 16px 14px;margin:0;text-align:center}
+@media (max-width:600px){.viewer{border-radius:0;height:100dvh;width:100vw}}
+/* Version line */
+.ver{font-size:.88rem;color:var(--ink2);margin:6px 0 0}
+.ver b{color:var(--ring)}
+/* Footer columns */
+footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:24px}
+footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+footer .fbrand b{display:block;color:var(--ink);font:800 1.15rem var(--display);margin-bottom:6px}
+footer .fbrand span{display:block;max-width:34ch}
+footer nav{display:flex;flex-direction:column;gap:8px}
+footer nav b{color:var(--ink);margin-bottom:4px}
+footer nav a{color:var(--ink2);text-decoration:none}
+footer nav a:hover{color:var(--ink);text-decoration:underline}
+footer .fine-print{display:block;margin-top:34px;font-size:.85rem}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .fbrand{grid-column:1/-1}footer nav:last-child{grid-column:auto}}
+/* Skip link */
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--btn);color:var(--btnText);padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
 </style>
 </head>
 <body>
 
+<a class="skip" href="#top">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Lemy home">
@@ -504,6 +546,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <a class="btn light" href="#features">See what it does</a>
       </div>
       <p class="note">Free. Android 8 or newer.<span data-apk-only> Downloads the app straight away; coming to Google Play.</span></p>
+      <p class="ver" id="ver" hidden></p>
     </div>
     <div class="stage">
       <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
@@ -595,8 +638,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <div class="fphone"><div class="phone" data-cycle><div class="screen"><img src="img/screen-progress.webp" alt="Weight trend heading towards the goal" loading="lazy" class="on"><img src="img/screen-insights.webp" alt="Lemy's insights" loading="lazy"><img src="img/screen-food-insights.webp" alt="Food insights" loading="lazy"></div></div></div>
       </article>
       <article class="fpanel" id="p-gp" role="tabpanel" aria-labelledby="t-gp" hidden>
-        <div class="ftext"><h3>A report your GP can actually use.</h3><p class="lead">Weight, food and activity on a few clean pages. Show it on your phone in the appointment, or email the PDF.</p><ul class="ticks"><li>A clear summary page, then the detail</li><li>Show it full screen on your phone, page by page</li><li>One report a month free, unlimited with Plus</li></ul></div>
-        <div class="fphone"><div class="phone"><div class="screen"><img src="img/screen-report.webp" alt="The report for your GP" loading="lazy" class="on"></div></div></div>
+        <div class="ftext"><h3>A report your GP can actually use.</h3><p class="lead">Weight, food and activity on a few clean pages. Show it on your phone in the appointment, or email the PDF.</p><p class="fine" style="margin-top:10px">The example uses made-up data for a pretend patient.</p><ul class="ticks"><li>A clear summary page, then the detail</li><li>Show it full screen on your phone, page by page</li><li>One report a month free, unlimited with Plus</li></ul></div>
+        <div class="fphone"><button class="paper-stack" type="button" id="openReport" aria-label="See an example report, page by page">
+          <img src="img/report-3.webp" alt="" loading="lazy"><img src="img/report-2.webp" alt="" loading="lazy"><img src="img/report-1.webp" alt="Page 1 of an example report for a GP" loading="lazy">
+          <span class="look">See an example report</span></button></div>
       </article>
       <article class="fpanel" id="p-feast" role="tabpanel" aria-labelledby="t-feast" hidden>
         <div class="ftext"><h3>Christmas off. Properly.</h3><p class="lead">On feast days Lemy takes the day off with you: no calories, no logging, no nagging.</p><ul class="ticks"><li>Set from your religion and region: Christmas, Eid, Diwali, Passover, Burns Night and more</li><li>Afterwards, a gentle way back over a couple of weeks</li><li>No punishment for enjoying yourself</li></ul><div class="nextfeast" id="nextFeast" aria-live="polite"><div class="days">·</div><div><b>Next feast day</b><span></span></div></div><ul class="soon" id="soonList" aria-label="Coming up after that"></ul></div>
@@ -771,12 +816,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>Lemy: Calorie &amp; Step Buddy, made by Matthew Wood in Aberdeen.</span>
-    <span><a href="help/">Help</a> &nbsp; <a href="https://github.com/Matty77o/Lemy/blob/main/PRIVACY.md">Privacy policy</a> &nbsp; <a href="https://github.com/Matty77o/Lemy/issues">Contact</a> &nbsp; <a href="/">More apps</a></span>
+    <div class="fbrand"><b>Lemy: Calorie &amp; Step Buddy</b><span>A free UK calorie counter and step tracker for Android, made by Matthew Wood in Aberdeen.</span></div>
+    <nav aria-label="The app"><b>The app</b><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calorie calculator</a><a href="#plus">Pricing</a></nav>
+    <nav aria-label="Help"><b>Help</b><a href="help/">All guides</a><a href="help/#install">Install</a><a href="help/#ai">AI photos</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="About"><b>About</b><a href="#about">Why I made Lemy</a><a href="https://github.com/Matty77o/Lemy/blob/main/PRIVACY.md">Privacy policy</a><a href="https://github.com/Matty77o/Lemy/issues">Contact</a><a href="/">More apps</a></nav>
   </div>
+  <div class="wrap fine-print">Lemy isn't a medical device and doesn't give medical advice. Shop and app names belong to their owners.</div>
 </footer>
 
+<dialog class="viewer" id="reportViewer" aria-label="Example report for a GP">
+  <div class="vbar"><b id="vcount">Page 1</b><button type="button" class="vclose" id="vclose" aria-label="Close">✕</button></div>
+  <div class="vpages" id="vpages"></div>
+  <div class="vnav"><button type="button" class="btn light" id="vprev">‹ Back</button><button type="button" class="btn" id="vnext">Next ›</button></div>
+  <p class="vnote">Made-up example data. Your own report shows your diary, weight and activity, and only the sections that apply to you.</p>
+</dialog>
 <div class="getbar" id="getbar"><a class="btn" href="https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk" data-get>Download for Android</a><span>Free</span></div>
+<script>window.REPORT_PAGES = ["report-1.webp", "report-2.webp", "report-3.webp", "report-4.webp"];</script>
 <script src="lemy-art.js"></script>
 <script>
 // Once Lemy is on Google Play, put its address here and every download button goes there instead.
@@ -843,6 +898,33 @@ const PLAY_URL = '';
   secs.forEach(sec => jumpObs.observe(sec));
   const rm = document.getElementById('readMore'), more = document.getElementById('storyMore');
   if (rm && more) rm.addEventListener('click', () => { const open = more.classList.toggle('open'); rm.setAttribute('aria-expanded', open); rm.textContent = open ? 'Show less' : 'Read the rest'; });
+
+  // Example GP report: page-by-page viewer
+  const viewer = document.getElementById('reportViewer');
+  if (viewer) {
+    const PAGES = window.REPORT_PAGES || [];
+    const vp = document.getElementById('vpages'), vc = document.getElementById('vcount');
+    vp.innerHTML = PAGES.map((f, k) => `<img src="img/${f}" alt="Example report, page ${k + 1} of ${PAGES.length}" loading="lazy">`).join('');
+    const at = () => Math.round(vp.scrollLeft / Math.max(1, vp.clientWidth + 16));
+    const label = () => vc.textContent = `Page ${at() + 1} of ${PAGES.length}`;
+    const go = d => vp.scrollTo({ left: (at() + d) * (vp.clientWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
+    vp.addEventListener('scroll', label, { passive: true });
+    document.getElementById('vprev').addEventListener('click', () => go(-1));
+    document.getElementById('vnext').addEventListener('click', () => go(1));
+    document.getElementById('vclose').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+    document.getElementById('openReport').addEventListener('click', () => { viewer.showModal(); vp.scrollLeft = 0; label(); });
+  }
+  // The latest version and when it came out, straight from GitHub (quietly skipped if it can't be reached)
+  const ver = document.getElementById('ver');
+  if (ver && !PLAY_URL) fetch('https://api.github.com/repos/Matty77o/Lemy/releases/latest').then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.tag_name) return;
+    const m = j.tag_name.match(/^v([\d.]+)-build(\d+)$/); const when = new Date(j.published_at);
+    const days = Math.floor((Date.now() - when) / 864e5);
+    const ago = days <= 0 ? 'today' : days === 1 ? 'yesterday' : when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    ver.innerHTML = `Latest: version ${m ? m[1] + ' (build ' + m[2] + ')' : j.tag_name}, <b>updated ${ago}</b>`; ver.hidden = false;
+  }).catch(() => {});
 
   // Feature tabs: click, or arrow keys along the row
   const ftabs = [...document.querySelectorAll('.ftabs [role=tab]')];
