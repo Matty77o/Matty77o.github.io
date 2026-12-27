@@ -3,44 +3,474 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leanline: calories, activity and wellbeing</title>
-<meta name="description" content="Leanline is a UK-first calorie, activity and wellbeing app for Android, with Lemy the leopard cub.">
-<link rel="stylesheet" href="/style.css">
+<title>Leanline: calories, steps and a leopard cub on your side</title>
+<meta name="description" content="Leanline is a UK-first calorie, activity and wellbeing app for Android. UK foods and barcodes, steps, GPS walks, weight trends, a report for your GP, and Lemy the leopard cub.">
+<meta property="og:title" content="Leanline">
+<meta property="og:description" content="Calories, steps and water, with UK foods built in and a leopard cub on your side.">
+<meta property="og:image" content="https://matty77o.github.io/leanline/img/og-diary.jpg">
+<meta name="theme-color" content="#17192B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#EEF1F7; --ink:#17192B; --ink2:#4A4E66; --ring:#23B26D; --amber:#F2B24F; --spot:#7A4416; --blue:#3E7BFA; --paper:#FFFFFF;
+  --display:"Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;line-height:1.02;margin:0}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);font-variation-settings:"wdth" 88}
+h3{font-size:1.35rem;letter-spacing:-0.01em;line-height:1.2}
+p{margin:0 0 1em;max-width:60ch}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(238,241,247,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.35rem var(--display);color:var(--ink);text-decoration:none;letter-spacing:-0.02em}
+.brand svg{width:30px;height:30px}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{color:var(--ink2);text-decoration:none;font-weight:700}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font:700 1.05rem var(--body);padding:15px 24px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:#2B2F4A}
+.btn.light{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.small{padding:10px 18px;font-size:.95rem}
+@media (max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:48px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,8.2vw,6.6rem);font-variation-settings:"wdth" 80;line-height:.92}
+.hero h1 .line{display:block}
+.hero .sub{font-size:1.25rem;color:var(--ink2);margin:26px 0 30px;max-width:34ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note{font-size:.92rem;color:var(--ink2);margin-top:16px}
+.stage{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:center;width:100%}
+.ring{position:absolute;inset:0;width:100%;height:100%}
+.ring .track{stroke:#DCE1EE}
+.ring .fill{stroke:var(--ring);stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:fillring 2.2s cubic-bezier(.2,.8,.2,1) .3s forwards}
+@keyframes fillring{to{stroke-dashoffset:var(--to)}}
+.readout{position:absolute;left:0;right:0;top:15%;text-align:center;font-family:var(--display)}
+.readout b{display:block;font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+.readout span{color:var(--ink2);font:700 1rem var(--body)}
+.lemy-btn{position:absolute;left:50%;bottom:2%;width:62%;transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer}
+.lemy-btn .lemy{width:100%;height:auto;overflow:visible}
+.lemy .tail{transform-origin:70px 80px;animation:wag 2.8s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+.lemy .bodyall{transform-origin:50px 95px;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.988)}}
+.lemy-btn.pop .bodyall{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08,.92)}100%{transform:scale(1)}}
+.bubble{position:absolute;right:2%;top:46%;background:var(--paper);border-radius:22px 22px 22px 6px;padding:12px 16px;font:700 1rem var(--body);max-width:220px;box-shadow:0 10px 30px rgba(23,25,43,.12);transform-origin:0 100%}
+.bubble.say{animation:say .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes say{from{transform:scale(.6);opacity:0}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:440px}.bubble{right:0}}
+
+/* rosette divider */
+.spots{height:70px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22140%22%20viewBox%3D%220%200%20160%20140%22%3E%3Cg%20fill%3D%22%237A4416%22%3E%3Cg%20transform%3D%22translate%2834%2036%29%20rotate%2812%29%22%3E%3Cpath%20d%3D%22M-12-4c2-7%209-10%2014-8-2%203-6%204-9%207-2%202-3%205-5%206z%22/%3E%3Cpath%20d%3D%22M5-11c6%201%2010%206%209%2012-3-2-4-6-7-8-2-1-3-2-2-4z%22/%3E%3Cpath%20d%3D%22M13%205c-1%206-7%2010-13%209%202-3%206-3%208-6%202-1%203-3%205-3z%22/%3E%3Cpath%20d%3D%22M-4%2013c-6-1-10-6-10-11%203%202%205%205%208%207%201%201%202%202%202%204z%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%221%22%20rx%3D%225%22%20ry%3D%224%22%20opacity%3D%22.45%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28112%2028%29%20rotate%28-20%29%20scale%28.75%29%22%3E%3Cpath%20d%3D%22M-12-4c2-7%209-10%2014-8-2%203-6%204-9%207-2%202-3%205-5%206z%22/%3E%3Cpath%20d%3D%22M5-11c6%201%2010%206%209%2012-3-2-4-6-7-8-2-1-3-2-2-4z%22/%3E%3Cpath%20d%3D%22M13%205c-1%206-7%2010-13%209%202-3%206-3%208-6%202-1%203-3%205-3z%22/%3E%3Cpath%20d%3D%22M-4%2013c-6-1-10-6-10-11%203%202%205%205%208%207%201%201%202%202%202%204z%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%221%22%20rx%3D%225%22%20ry%3D%224%22%20opacity%3D%22.45%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2878%2098%29%20rotate%2840%29%20scale%28.9%29%22%3E%3Cpath%20d%3D%22M-12-4c2-7%209-10%2014-8-2%203-6%204-9%207-2%202-3%205-5%206z%22/%3E%3Cpath%20d%3D%22M5-11c6%201%2010%206%209%2012-3-2-4-6-7-8-2-1-3-2-2-4z%22/%3E%3Cpath%20d%3D%22M13%205c-1%206-7%2010-13%209%202-3%206-3%208-6%202-1%203-3%205-3z%22/%3E%3Cpath%20d%3D%22M-4%2013c-6-1-10-6-10-11%203%202%205%205%208%207%201%201%202%202%202%204z%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%221%22%20rx%3D%225%22%20ry%3D%224%22%20opacity%3D%22.45%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2296%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%22112%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2220%22%20r%3D%222.5%22/%3E%3C/g%3E%3C/svg%3E") center/160px 140px;opacity:.22}
+
+/* screen strip */
+.strip{padding:72px 0 40px}
+.strip-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.strip-ctrl{display:flex;gap:10px}
+.round{width:52px;height:52px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:800 1.4rem var(--display);cursor:pointer;box-shadow:0 4px 14px rgba(23,25,43,.08)}
+.round:hover{background:#fff;transform:translateY(-1px)}
+.rail{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 24px 30px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;width:260px;scroll-snap-align:center;margin:0}
+.shot figcaption{margin-top:14px;font-weight:700}
+.shot figcaption small{display:block;font-weight:400;color:var(--ink2);font-size:.95rem}
+.phone{border-radius:38px;padding:9px;background:#1C1E2E;box-shadow:0 30px 60px -20px rgba(23,25,43,.45)}
+.phone img{border-radius:30px;aspect-ratio:822/1780;object-fit:cover;object-position:top;width:100%}
+@media (min-width:1240px){.rail{padding-left:calc((100vw - 1180px)/2 + 24px)}}
+
+/* feature rows */
+.feature{padding:90px 0}
+.feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.feature.flip .text{order:2}
+.feature .text h2{margin-bottom:22px}
+.feature .lead{font-size:1.2rem;color:var(--ink2)}
+.ticks{list-style:none;padding:0;margin:22px 0 0}
+.ticks li{position:relative;padding-left:34px;margin:12px 0;max-width:52ch}
+.ticks li::before{content:"";position:absolute;left:0;top:.3em;width:20px;height:20px;border-radius:50%;background:var(--ring);
+  -webkit-mask:radial-gradient(circle,#000 0 99%) ;}
+.ticks li::after{content:"";position:absolute;left:6px;top:calc(.3em + 5px);width:8px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.pair{display:flex;gap:22px;justify-content:center}
+.pair .phone{width:46%;max-width:270px}
+.pair .phone:nth-child(2){margin-top:70px}
+.solo .phone{max-width:300px;margin:0 auto}
+@media (max-width:860px){.feature .wrap{grid-template-columns:1fr;gap:40px}.feature.flip .text{order:0}}
+
+/* Lemy band */
+.lemyband{background:var(--amber);color:var(--ink);padding:100px 0;position:relative;overflow:hidden}
+.lemyband::before{content:"";position:absolute;inset:0;opacity:.2;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22140%22%20viewBox%3D%220%200%20160%20140%22%3E%3Cg%20fill%3D%22%237A4416%22%3E%3Cg%20transform%3D%22translate%2834%2036%29%20rotate%2812%29%22%3E%3Cpath%20d%3D%22M-12-4c2-7%209-10%2014-8-2%203-6%204-9%207-2%202-3%205-5%206z%22/%3E%3Cpath%20d%3D%22M5-11c6%201%2010%206%209%2012-3-2-4-6-7-8-2-1-3-2-2-4z%22/%3E%3Cpath%20d%3D%22M13%205c-1%206-7%2010-13%209%202-3%206-3%208-6%202-1%203-3%205-3z%22/%3E%3Cpath%20d%3D%22M-4%2013c-6-1-10-6-10-11%203%202%205%205%208%207%201%201%202%202%202%204z%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%221%22%20rx%3D%225%22%20ry%3D%224%22%20opacity%3D%22.45%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28112%2028%29%20rotate%28-20%29%20scale%28.75%29%22%3E%3Cpath%20d%3D%22M-12-4c2-7%209-10%2014-8-2%203-6%204-9%207-2%202-3%205-5%206z%22/%3E%3Cpath%20d%3D%22M5-11c6%201%2010%206%209%2012-3-2-4-6-7-8-2-1-3-2-2-4z%22/%3E%3Cpath%20d%3D%22M13%205c-1%206-7%2010-13%209%202-3%206-3%208-6%202-1%203-3%205-3z%22/%3E%3Cpath%20d%3D%22M-4%2013c-6-1-10-6-10-11%203%202%205%205%208%207%201%201%202%202%202%204z%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%221%22%20rx%3D%225%22%20ry%3D%224%22%20opacity%3D%22.45%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2878%2098%29%20rotate%2840%29%20scale%28.9%29%22%3E%3Cpath%20d%3D%22M-12-4c2-7%209-10%2014-8-2%203-6%204-9%207-2%202-3%205-5%206z%22/%3E%3Cpath%20d%3D%22M5-11c6%201%2010%206%209%2012-3-2-4-6-7-8-2-1-3-2-2-4z%22/%3E%3Cpath%20d%3D%22M13%205c-1%206-7%2010-13%209%202-3%206-3%208-6%202-1%203-3%205-3z%22/%3E%3Cpath%20d%3D%22M-4%2013c-6-1-10-6-10-11%203%202%205%205%208%207%201%201%202%202%202%204z%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%221%22%20rx%3D%225%22%20ry%3D%224%22%20opacity%3D%22.45%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2296%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%22112%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2220%22%20r%3D%222.5%22/%3E%3C/g%3E%3C/svg%3E");background-size:160px 140px}
+.lemyband .wrap{position:relative}
+.lemyband h2{font-size:clamp(2.6rem,7vw,5.4rem);font-variation-settings:"wdth" 78;max-width:12ch}
+.lemyband .lead{font-size:1.25rem;max-width:46ch;margin:22px 0 0}
+.dress{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:40px;margin-top:56px;align-items:center}
+.closet{background:#FFF6E6;border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative}
+.closet img{width:86%;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.closet img.swap{opacity:0;transform:scale(.9) rotate(-3deg)}
+.closet-name{font:800 1.3rem var(--display);margin-top:16px;letter-spacing:-0.01em}
+.rack{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.rack button{aspect-ratio:1/1;border-radius:20px;border:0;background:#FFF6E6;padding:6px;cursor:pointer;transition:transform .15s}
+.rack button:hover{transform:translateY(-3px)}
+.rack button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink)}
+.rack img{width:100%;height:100%;object-fit:contain}
+.facts{display:flex;flex-wrap:wrap;gap:26px 44px;margin-top:32px}
+.facts div{font-family:var(--display);font-weight:800;font-size:2.4rem;letter-spacing:-0.03em;line-height:1}
+.facts small{display:block;font:700 1rem var(--body);letter-spacing:0;margin-top:6px}
+.booths{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:64px}
+.booths img{border-radius:18px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.lemy-extra{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:64px;align-items:start}
+.lemy-extra figure{margin:0}
+.lemy-extra .phone{max-width:250px}
+.lemy-extra figcaption{font-weight:700;margin-top:12px}
+.lemy-extra figcaption small{display:block;font-weight:400}
+.gif{border-radius:30px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 30px 60px -24px rgba(122,68,22,.55)}
+@media (max-width:860px){.dress{grid-template-columns:1fr}.rack{grid-template-columns:repeat(4,1fr)}.booths{grid-template-columns:repeat(3,1fr)}.lemy-extra{grid-template-columns:1fr}}
+
+/* free vs plus */
+.plans{padding:100px 0}
+.plans .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:40px}
+.plan{border-radius:32px;padding:34px}
+.plan.free{background:var(--paper)}
+.plan.plus{background:var(--ink);color:#fff}
+.plan.plus .ticks li::before{background:var(--amber)}
+.plan.plus .ticks li::after{border-color:var(--ink)}
+.plan h3{font-size:1.8rem}
+.plan .price{color:var(--ink2);margin-top:6px}
+.plan.plus .price{color:#B9BCD3}
+@media (max-width:860px){.plans .grid{grid-template-columns:1fr}}
+
+/* privacy */
+.privacy{background:var(--ink);color:#fff;padding:100px 0}
+.privacy h2{max-width:16ch}
+.privacy .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px}
+.privacy h3{color:var(--amber);margin-bottom:10px}
+.privacy p{color:#C9CCE0}
+.privacy a{color:#9DB8FF}
+@media (max-width:860px){.privacy .cols{grid-template-columns:1fr}}
+
+/* final */
+.final{padding:110px 0 80px;text-align:center}
+.final h2{font-size:clamp(2.6rem,7vw,5rem);font-variation-settings:"wdth" 80;max-width:14ch;margin:0 auto 26px}
+.final p{margin:0 auto 30px}
+.final .ctas{justify-content:center}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .ring .fill{stroke-dashoffset:var(--to)}
+}
+</style>
 </head>
 <body>
-<main>
-  <header><div class="mark" aria-hidden="true"></div><h1>Leanline</h1></header>
-  <p class="lead">A UK-first calorie, activity and wellbeing app for Android, with Lemy the leopard cub to keep you going.</p>
 
-  <div class="card">
-    <h2>What it does</h2>
-    <ul>
-      <li>Log food and drink with UK foods and barcodes, and see calories left at a glance</li>
-      <li>Steps, workouts, GPS walks and water, with targets that adjust to your day</li>
-      <li>Weight trend, insights, and a report to show or email your GP</li>
-      <li>Safety features that are always free, never behind a paywall</li>
-      <li>Lemy: outfits, tricks, rewards and a little nudge when you need it</li>
-    </ul>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Leanline home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#DCE1EE" stroke-width="5"/><circle cx="16" cy="16" r="12" fill="none" stroke="#23B26D" stroke-width="5" stroke-linecap="round" stroke-dasharray="56 100" transform="rotate(-90 16 16)"/></svg>
+      Leanline
+    </a>
+    <nav aria-label="Sections"><a href="#tour">Look inside</a><a href="#lemy">Lemy</a><a href="#plus">Free and Plus</a><a href="#privacy">Privacy</a></nav>
+    <a class="btn small" href="https://github.com/Matty77o/Leanline/releases/latest">Download</a>
   </div>
+</header>
 
-  <div class="card">
-    <h2>Get Leanline</h2>
-    <p>Coming soon to Google Play. In the meantime, the latest version is on GitHub.</p>
-    <a class="btn" href="https://github.com/Matty77o/Leanline/releases/latest">Download from GitHub</a>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="line">Lose weight.</span><span class="line">Not the will</span><span class="line">to live.</span></h1>
+      <p class="sub">Calories, steps and water with UK foods built in, and Lemy, a leopard cub who cheers you on and nags you off the sofa.</p>
+      <div class="ctas">
+        <a class="btn" href="https://github.com/Matty77o/Leanline/releases/latest">Download for Android</a>
+        <a class="btn light" href="#tour">Look inside</a>
+      </div>
+      <p class="note">Free. Android 8 or newer. Coming to Google Play.</p>
+    </div>
+    <div class="stage">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="14"/>
+        <circle class="fill" cx="100" cy="100" r="88" fill="none" stroke-width="14" pathLength="1000" transform="rotate(-90 100 100)" style="--to:370"/>
+      </svg>
+      <div class="readout"><b id="kcal">1,420</b><span>kcal left today</span></div>
+      <button class="lemy-btn" id="lemy" type="button" aria-label="Give Lemy a tap"><svg class="lemy" viewBox="0 0 100 100" aria-hidden="true"><defs>
+<radialGradient id="lh" cx="0.4" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFD27F"/><stop offset="0.65" stop-color="#F2B24F"/><stop offset="1" stop-color="#D98A2B"/></radialGradient>
+<radialGradient id="lb" cx="0.45" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFD27F"/><stop offset="0.7" stop-color="#F2B24F"/><stop offset="1" stop-color="#D98A2B"/></radialGradient>
+<radialGradient id="le" cx="0.5" cy="0.62" r="0.6"><stop offset="0" stop-color="#8A5A2B"/><stop offset="0.55" stop-color="#3B2212"/><stop offset="1" stop-color="#1A0E08"/></radialGradient>
+</defs>
+<ellipse cx="50" cy="95" rx="24" ry="3.2" fill="#000" opacity="0.13"/>
+<g class="tail"><path d="M70,80 C86,82 92,70 88,60 C85,52 78,54 80,60" fill="none" stroke="#7A4416" stroke-width="8.6" stroke-linecap="round"/>
+<path d="M70,80 C86,82 92,70 88,60 C85,52 78,54 80,60" fill="none" stroke="#F2B24F" stroke-width="6.4" stroke-linecap="round"/>
+<circle cx="80.4" cy="59.4" r="3.3" fill="#6B3F1D"/>
+<path d="M86.5,70 l3,1.5 M88.6,62 l3.2,-0.6" stroke="#6B3F1D" stroke-width="2" stroke-linecap="round"/></g>
+<g class="bodyall"><ellipse cx="50" cy="76" rx="22" ry="18" fill="url(#lb)" stroke="#7A4416" stroke-width="1.6"/>
+<ellipse cx="50" cy="80" rx="13" ry="12" fill="#FFF4E0"/>
+<g transform="translate(34,72) rotate(-20) scale(0.9)"><path d="M-3,-1.2 a3.2,2.6 0 0 1 5.5,-1.4" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M3.3,0.4 a3.2,2.6 0 0 1 -1.6,2.9" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M-0.8,2.9 a3.2,2.6 0 0 1 -2.7,-2.2" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="0.2" rx="1.6" ry="1.2" fill="#D98A2B" opacity="0.55"/></g><g transform="translate(66,71) rotate(25) scale(0.9)"><path d="M-3,-1.2 a3.2,2.6 0 0 1 5.5,-1.4" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M3.3,0.4 a3.2,2.6 0 0 1 -1.6,2.9" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M-0.8,2.9 a3.2,2.6 0 0 1 -2.7,-2.2" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="0.2" rx="1.6" ry="1.2" fill="#D98A2B" opacity="0.55"/></g><g transform="translate(37,85) rotate(10) scale(0.7)"><path d="M-3,-1.2 a3.2,2.6 0 0 1 5.5,-1.4" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M3.3,0.4 a3.2,2.6 0 0 1 -1.6,2.9" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M-0.8,2.9 a3.2,2.6 0 0 1 -2.7,-2.2" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="0.2" rx="1.6" ry="1.2" fill="#D98A2B" opacity="0.55"/></g>
+<ellipse cx="39" cy="92" rx="8" ry="5" fill="#F2B24F" stroke="#7A4416" stroke-width="1.5"/>
+<ellipse cx="39" cy="93.2" rx="5" ry="2.8" fill="#FFF4E0"/>
+<path d="M36.4,90.4 v1.6 M39,90 v1.8 M41.6,90.4 v1.6" stroke="#7A4416" stroke-width="0.9" stroke-linecap="round"/>
+<ellipse cx="61" cy="92" rx="8" ry="5" fill="#F2B24F" stroke="#7A4416" stroke-width="1.5"/>
+<ellipse cx="61" cy="93.2" rx="5" ry="2.8" fill="#FFF4E0"/>
+<path d="M58.4,90.4 v1.6 M61,90 v1.8 M63.6,90.4 v1.6" stroke="#7A4416" stroke-width="0.9" stroke-linecap="round"/>
+<ellipse cx="33" cy="79" rx="6" ry="7.5" fill="#F2B24F" stroke="#7A4416" stroke-width="1.5" transform="rotate(-15 33 79)"/>
+<path d="M30.8,83.5 v1.4 M35.2,83.5 v1.4" stroke="#7A4416" stroke-width="0.9" stroke-linecap="round"/>
+<ellipse cx="67" cy="79" rx="6" ry="7.5" fill="#F2B24F" stroke="#7A4416" stroke-width="1.5" transform="rotate(15 67 79)"/>
+<path d="M64.8,83.5 v1.4 M69.2,83.5 v1.4" stroke="#7A4416" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M18,27 C17,14 23,7 30,9 C36,11 39,18 39,24 Z" fill="#6B3F1D" stroke="#7A4416" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M22,24 C21,16 25,12 29,13 C33,14 35,19 35,23 Z" fill="#FF9FB0"/>
+<path d="M82,27 C83,14 77,7 70,9 C64,11 61,18 61,24 Z" fill="#6B3F1D" stroke="#7A4416" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M78,24 C79,16 75,12 71,13 C67,14 65,19 65,23 Z" fill="#FF9FB0"/>
+<path d="M50,13 C72,13 84,26 84,42 C84,58 70,66 50,66 C30,66 16,58 16,42 C16,26 28,13 50,13 Z" fill="url(#lh)" stroke="#7A4416" stroke-width="1.8"/>
+<circle cx="42" cy="21" r="1.6" fill="#6B3F1D"/>
+<circle cx="50" cy="19" r="1.9" fill="#6B3F1D"/>
+<circle cx="58" cy="21" r="1.6" fill="#6B3F1D"/>
+<circle cx="46" cy="26" r="1.1" fill="#6B3F1D"/>
+<circle cx="54" cy="26" r="1.1" fill="#6B3F1D"/>
+<circle cx="22" cy="40" r="1.4" fill="#6B3F1D"/>
+<circle cx="20" cy="46" r="1.1" fill="#6B3F1D"/>
+<circle cx="78" cy="40" r="1.4" fill="#6B3F1D"/>
+<circle cx="80" cy="46" r="1.1" fill="#6B3F1D"/>
+<g transform="translate(28,30) rotate(-30) scale(0.75)"><path d="M-3,-1.2 a3.2,2.6 0 0 1 5.5,-1.4" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M3.3,0.4 a3.2,2.6 0 0 1 -1.6,2.9" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M-0.8,2.9 a3.2,2.6 0 0 1 -2.7,-2.2" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="0.2" rx="1.6" ry="1.2" fill="#D98A2B" opacity="0.55"/></g><g transform="translate(72,30) rotate(30) scale(0.75)"><path d="M-3,-1.2 a3.2,2.6 0 0 1 5.5,-1.4" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M3.3,0.4 a3.2,2.6 0 0 1 -1.6,2.9" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><path d="M-0.8,2.9 a3.2,2.6 0 0 1 -2.7,-2.2" fill="none" stroke="#6B3F1D" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="0.2" rx="1.6" ry="1.2" fill="#D98A2B" opacity="0.55"/></g>
+<path d="M50,47 C58,47 64,51 64,56 C64,61 58,64 50,64 C42,64 36,61 36,56 C36,51 42,47 50,47 Z" fill="#FFF4E0"/>
+<ellipse cx="29" cy="52" rx="5" ry="3" fill="#FF9FB0" opacity="0.65"/><ellipse cx="71" cy="52" rx="5" ry="3" fill="#FF9FB0" opacity="0.65"/>
+<path d="M36,55 L26,53.5 M36,57.5 L27,58.5 M64,55 L74,53.5 M64,57.5 L73,58.5" stroke="#7A4416" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+<g class="face face-happy"><path d="M31,43 Q37,35 43,43" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round"/><path d="M57,43 Q63,35 69,43" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round"/><path d="M45,55.6 Q50,63.5 55,55.6 Z" fill="#9C2F3C" stroke="#2B1A12" stroke-width="1.3" stroke-linejoin="round"/><path d="M47.3,58.6 Q50,57.2 52.7,58.6 Q51.6,61 50,61 Q48.4,61 47.3,58.6 Z" fill="#FF8095"/></g><g class="face face-cheeky" display="none"><ellipse cx="37" cy="41" rx="6.6" ry="8.0" fill="url(#le)"/><ellipse cx="37" cy="42.5" rx="3.2" ry="4" fill="#120804"/><ellipse cx="34.8" cy="37.6" rx="2.6" ry="2.9" fill="#fff"/><circle cx="39.4" cy="44.5" r="1.2" fill="#fff" opacity="0.9"/><path d="M57,43 Q63,35 69,43" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round"/><path d="M50,54.4 V56 M44,56 Q47,59.5 50,56 Q53,59.5 56,56" fill="none" stroke="#2B1A12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51,57.6 Q51,62.5 54,62.3 Q56.6,62 55.6,57.4" fill="#FF8095" stroke="#2B1A12" stroke-width="1"/></g><g class="face face-proud" display="none"><path d="M31,43 Q37,35 43,43" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round"/><path d="M57,43 Q63,35 69,43" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round"/><path d="M50,54.4 V56 M44,56 Q47,59.5 50,56 Q53,59.5 56,56" fill="none" stroke="#2B1A12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M57,55 Q58.6,54 59.4,52.4" fill="none" stroke="#2B1A12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M84,18 l1.4,3 3,1.4 -3,1.4 -1.4,3 -1.4,-3 -3,-1.4 3,-1.4z M14,24 l1,2 2,1 -2,1 -1,2 -1,-2 -2,-1 2,-1z" fill="#FFC83D"/></g><g class="face face-surprised" display="none"><ellipse cx="37" cy="41" rx="7.392" ry="8.96" fill="url(#le)"/><ellipse cx="37" cy="42.5" rx="2.0" ry="2.4" fill="#120804"/><ellipse cx="34.536" cy="37.6" rx="2.9120000000000004" ry="3.248" fill="#fff"/><circle cx="39.688" cy="44.5" r="1.2" fill="#fff" opacity="0.9"/><ellipse cx="63" cy="41" rx="7.392" ry="8.96" fill="url(#le)"/><ellipse cx="63" cy="42.5" rx="2.0" ry="2.4" fill="#120804"/><ellipse cx="60.536" cy="37.6" rx="2.9120000000000004" ry="3.248" fill="#fff"/><circle cx="65.688" cy="44.5" r="1.2" fill="#fff" opacity="0.9"/><ellipse cx="50" cy="59" rx="3" ry="3.6" fill="#9C2F3C" stroke="#2B1A12" stroke-width="1.3"/><path d="M86,14 v8 M86,25.5 v0.6" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round"/></g><g class="face face-sleepy" display="none"><path d="M31,42 Q37,45 43,42" fill="none" stroke="#2B1A12" stroke-width="2.4" stroke-linecap="round"/><path d="M57,42 Q63,45 69,42" fill="none" stroke="#2B1A12" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="50" cy="58.4" rx="1.8" ry="1.4" fill="#9C2F3C"/><text x="78" y="20" font-family="sans-serif" font-weight="bold" font-size="9" fill="#6E6BD8">z</text><text x="85" y="12" font-family="sans-serif" font-weight="bold" font-size="6" fill="#6E6BD8">z</text></g></g></svg></button>
+      <div class="bubble" id="bubble" role="status">Give me a tap!</div>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h2>Your privacy</h2>
-    <p>Everything you log stays on your phone. There's no Leanline account and nothing you log is sold or used for adverts.</p>
-    <a class="btn soft" href="https://github.com/Matty77o/Leanline/blob/main/PRIVACY.md">Read the privacy policy</a>
+<div class="spots" aria-hidden="true"></div>
+
+<section class="strip" id="tour" aria-labelledby="tour-h">
+  <div class="wrap strip-head">
+    <h2 id="tour-h">Have a look around</h2>
+    <div class="strip-ctrl">
+      <button class="round" type="button" data-dir="-1" aria-label="Previous screen">‹</button>
+      <button class="round" type="button" data-dir="1" aria-label="Next screen">›</button>
+    </div>
   </div>
-
-  <div class="card">
-    <h2>Not medical advice</h2>
-    <p>Leanline is not a medical device. It doesn't diagnose conditions or give insulin or medication doses. Always follow your doctor's or diabetes team's advice.</p>
+  <div class="rail" id="rail" tabindex="0" aria-label="App screens">
+    <figure class="shot"><div class="phone"><img src="img/screen-diary.webp" alt="The Diary: a week strip, calories and macros, and breakfast logged" loading="lazy"></div><figcaption>Your diary<small>Everything for the day in one place</small></figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/screen-add-food.webp" alt="Adding food: search UK foods, scan a barcode or enter a label" loading="lazy"></div><figcaption>Add food fast<small>UK foods, barcodes and labels</small></figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/screen-move.webp" alt="Move: steps ring, GPS walk, dance workout and today's workouts" loading="lazy"></div><figcaption>Move<small>Steps, walks and workouts</small></figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/screen-progress.webp" alt="Progress: weight chart with trend line and forecast to your goal" loading="lazy"></div><figcaption>Progress<small>A trend that ignores water weight</small></figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/screen-dark-today.webp" alt="Today in dark mode: calorie ring with protein, water and steps rings" loading="lazy"></div><figcaption>Today, after dark<small>Follows your phone's theme</small></figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/screen-dark-world-recipes.webp" alt="Recipe ideas from Turkish, Scottish, Indian and other cuisines" loading="lazy"></div><figcaption>Recipe ideas<small>Turkish, Scottish, Indian and more</small></figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/screen-cravings.webp" alt="Snack games: Snack Match, Fruit Pop, Catch the Drops, Whack-a-Lemy and more" loading="lazy"></div><figcaption>Snack games<small>Something to do instead of the biscuits</small></figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/screen-lemy.webp" alt="Lemy's page: design your Lemy and friendship level" loading="lazy"></div><figcaption>Lemy's corner<small>Design, level up and show off</small></figcaption></figure>
   </div>
+</section>
 
-  <footer>Made by Matthew Wood, Aberdeen. Contact: <a href="https://github.com/Matty77o/Leanline/issues">open an issue on GitHub</a>.</footer>
+<section class="feature" aria-labelledby="f1">
+  <div class="wrap">
+    <div class="text">
+      <h2 id="f1">Logging that doesn't feel like homework.</h2>
+      <p class="lead">Built around what's actually in UK cupboards, so the thing you ate is usually already there.</p>
+      <ul class="ticks">
+        <li>Search UK foods and supermarket products, or scan the barcode</li>
+        <li>Copy yesterday's breakfast, or a whole day, in a tap</li>
+        <li>Plan tomorrow, build a shopping list and see what you've got in</li>
+        <li>Takeaway night? Plan around it instead of giving up on the day</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <div class="phone"><img src="img/screen-add-food.webp" alt="Adding food with search and barcode scanning" loading="lazy"></div>
+      <div class="phone"><img src="img/screen-diary.webp" alt="The diary with calories, carbohydrates, protein and fat" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" aria-labelledby="f2">
+  <div class="wrap">
+    <div class="text">
+      <h2 id="f2">Get off the sofa. Lemy's watching.</h2>
+      <p class="lead">Your targets move with what you eat and drink, and Lemy makes sure the moving actually happens.</p>
+      <ul class="ticks">
+        <li>Steps, GPS walks and workouts, with Health Connect if you use it</li>
+        <li>An hourly move alarm that only goes off when you're at home</li>
+        <li>The exercise lock: Lemy locks your phone until you've done your squats, counted by the camera on your phone</li>
+        <li>Want a day off? Take a break, or earn one</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <div class="phone"><img src="img/screen-move.webp" alt="Move screen with steps and workouts" loading="lazy"></div>
+      <div class="phone"><img src="img/screen-lock-1-locked.webp" alt="The exercise lock asking for a quick workout" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" aria-labelledby="f3">
+  <div class="wrap">
+    <div class="text">
+      <h2 id="f3">See that it's working.</h2>
+      <p class="lead">Scales bounce around. Leanline shows the trend underneath, so one salty dinner doesn't ruin your week.</p>
+      <ul class="ticks">
+        <li>Trend weight, a forecast to your goal and how much was likely fat</li>
+        <li>Patterns in your eating, sleep, steps and mood</li>
+        <li>A report for your GP: show it on your phone or email the PDF</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <div class="phone"><img src="img/screen-progress.webp" alt="Weight trend chart heading towards the goal" loading="lazy"></div>
+      <div class="phone"><img src="img/screen-insights.webp" alt="Lemy's insights with stories and suggestions" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" aria-labelledby="f4">
+  <div class="wrap">
+    <div class="text">
+      <h2 id="f4">Christmas off. Properly.</h2>
+      <p class="lead">On feast days Leanline takes the day off with you: no calories, no logging, no nagging. Lemy too.</p>
+      <ul class="ticks">
+        <li>Set from your religion and region: Christmas, Eid, Diwali, Passover, Burns Night and more</li>
+        <li>Afterwards, a gentle way back over a couple of weeks. No punishment</li>
+      </ul>
+    </div>
+    <div class="solo"><div class="phone"><img src="img/screen-feast-lockout.webp" alt="Happy Boxing Day screen: Lemy's having the day off too" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="lemyband" id="lemy" aria-labelledby="lemy-h">
+  <div class="wrap">
+    <h2 id="lemy-h">Meet Lemy. Then dress Lemy.</h2>
+    <p class="lead">A leopard cub who lives in your phone, finds outfits when you put the work in, and learns tricks along the way. Pick an outfit to try it on.</p>
+    <div class="dress">
+      <div><div class="closet"><img id="worn" src="img/fit-0.webp" alt="Lemy in heart glasses holding a balloon"></div><p class="closet-name" id="worn-name" aria-live="polite">Heart glasses and a balloon</p></div>
+      <div>
+        <div class="rack" id="rack"></div>
+        <div class="facts">
+          <div>4,400+<small>things to find, from Common to Mythic</small></div>
+          <div>7<small>slots to mix and match</small></div>
+          <div>12<small>tricks to unlock</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="booths" aria-label="Photo booth backdrops">
+      <img src="img/booth-0.webp" alt="Lemy in the cave" loading="lazy"><img src="img/booth-1.webp" alt="Lemy in the park" loading="lazy"><img src="img/booth-2.webp" alt="Lemy at the beach" loading="lazy"><img src="img/booth-3.webp" alt="Lemy at the gym" loading="lazy"><img src="img/booth-4.webp" alt="Lemy in the kitchen" loading="lazy">
+      <img src="img/booth-5.webp" alt="Lemy on a snowy night" loading="lazy"><img src="img/booth-6.webp" alt="Lemy at a party" loading="lazy"><img src="img/booth-7.webp" alt="Lemy in the city at dusk" loading="lazy"><img src="img/booth-8.webp" alt="Lemy in the Highlands" loading="lazy"><img src="img/booth-9.webp" alt="Lemy in space" loading="lazy">
+    </div>
+    <div class="lemy-extra">
+      <figure><div class="gif"><img src="img/lemy-showoff.gif" alt="Animated Lemy in a witch hat and hoodie, renamed Biscuit" loading="lazy"></div><figcaption>Show off your Lemy<small>Share an animated GIF. Find the name tag and call them whatever you like.</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-reveal-3-reward.webp" alt="A reward box opening: Treat day unlocked" loading="lazy"></div><figcaption>Rewards you earn<small>Treat days, lock skips and more, for real streaks</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-toybox-2-end.webp" alt="Lemy pulling finds out of a toy chest" loading="lazy"></div><figcaption>Finds in the toy chest<small>New outfits for the days you really put the work in</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plus" aria-labelledby="plus-h">
+  <div class="wrap">
+    <h2 id="plus-h">Free to use. Plus if you want more.</h2>
+    <div class="grid">
+      <div class="plan free">
+        <h3>Free</h3>
+        <p class="price">Everything you need to lose weight.</p>
+        <ul class="ticks">
+          <li>Food, drink and weight logging with UK foods and barcodes</li>
+          <li>Steps, workouts, GPS walks and the exercise lock</li>
+          <li>Every safety feature, always</li>
+          <li>Lemy, rewards and feast days for your religion</li>
+          <li>One report for your GP every month</li>
+        </ul>
+      </div>
+      <div class="plan plus">
+        <h3>Leanline Plus</h3>
+        <p class="price">Monthly, yearly or once, through Google Play.</p>
+        <ul class="ticks">
+          <li>No adverts</li>
+          <li>Meal planner and recipes</li>
+          <li>Takeaway and restaurant planning</li>
+          <li>Deeper insights and longer reports</li>
+          <li>Unlimited GP reports, and pick your own feast days</li>
+          <li>Lemy's photo booth, GIFs and every snack game</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy" aria-labelledby="priv-h">
+  <div class="wrap">
+    <h2 id="priv-h">Your diary stays on your phone.</h2>
+    <div class="cols">
+      <div><h3>No account</h3><p>There's no Leanline server and nothing to sign up for. What you log is stored on your phone, and you can delete it all in one go.</p></div>
+      <div><h3>Never sold</h3><p>Nothing you log is sold or used for adverts. Any adverts are never personalised, and there are none for under-18s or anyone with eating-disorder history.</p></div>
+      <div><h3>Safety comes first</h3><p>Safety features are never behind a paywall. Leanline isn't a medical device and never gives medication doses. <a href="https://github.com/Matty77o/Leanline/blob/main/PRIVACY.md">Read the privacy policy</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h">Lemy's waiting in the cave.</h2>
+    <p>Free for Android. Coming to Google Play.</p>
+    <div class="ctas"><a class="btn" href="https://github.com/Matty77o/Leanline/releases/latest">Download for Android</a></div>
+    <p class="note">On GitHub for now: download Leanline.apk and open it. Your phone will ask you to allow the install.</p>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>Leanline, made by Matthew Wood in Aberdeen.</span>
+    <span><a href="https://github.com/Matty77o/Leanline/blob/main/PRIVACY.md">Privacy policy</a> &nbsp; <a href="https://github.com/Matty77o/Leanline/issues">Contact</a> &nbsp; <a href="/">More apps</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Count the hero calories up alongside the ring
+  const k = document.getElementById('kcal'), target = 1420;
+  if (!reduce) { const t0 = performance.now() + 300; const step = t => { const p = Math.min(1, Math.max(0, (t - t0) / 2200)); const e = 1 - Math.pow(1 - p, 3); k.textContent = Math.round(target * e).toLocaleString('en-GB'); if (p < 1) requestAnimationFrame(step); }; k.textContent = '0'; requestAnimationFrame(step); }
+
+  // Tap Lemy: change face and say something
+  const lemy = document.getElementById('lemy'), bubble = document.getElementById('bubble');
+  const moods = [
+    ['cheeky', "Another biscuit? Go on then. Log it first."],
+    ['proud', "10,000 steps! Who's a good human?"],
+    ['surprised', "You logged a salad? On purpose?"],
+    ['sleepy', "Five more minutes, then squats."],
+    ['happy', "Water first. Then we talk."]
+  ];
+  let i = 0;
+  const show = m => lemy.querySelectorAll('.face').forEach(f => f.setAttribute('display', f.classList.contains('face-' + m) ? 'inline' : 'none'));
+  lemy.addEventListener('click', () => {
+    const [m, line] = moods[i++ % moods.length];
+    show(m); bubble.textContent = line;
+    bubble.classList.remove('say'); lemy.classList.remove('pop'); void bubble.offsetWidth;
+    bubble.classList.add('say'); lemy.classList.add('pop');
+  });
+  // Screen strip arrows
+  const rail = document.getElementById('rail');
+  document.querySelectorAll('.round').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.dir * 286, behavior: reduce ? 'auto' : 'smooth' })));
+
+  // Dress Lemy
+  const fits = ['Heart glasses and a balloon','Angel wings and a wand','Glowing dragon wings and a Viking helmet','Jetpack, star glasses and trainers','Roller skates, headphones and a guitar','Sparkly fairy wings and a flower crown','Hero mask, cape and a dumbbell','Snorkel and flippers','Monocle, top hat and tuxedo','Cowboy hat, boots and a Saltire','Bat wings, umbrella and wellies','Backpack, trophy and a racket'];
+  const rack = document.getElementById('rack'), worn = document.getElementById('worn'), wornName = document.getElementById('worn-name');
+  fits.forEach((name, n) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', n === 0); b.setAttribute('aria-label', 'Try on: ' + name);
+    b.innerHTML = `<img src="img/fit-${n}.webp" alt="" loading="lazy">`;
+    b.addEventListener('click', () => {
+      rack.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      worn.classList.add('swap');
+      setTimeout(() => { worn.src = `img/fit-${n}.webp`; worn.alt = 'Lemy wearing ' + name.toLowerCase(); wornName.textContent = name; worn.classList.remove('swap'); }, reduce ? 0 : 180);
+    });
+    rack.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>
