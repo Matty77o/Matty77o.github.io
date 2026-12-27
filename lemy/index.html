@@ -386,6 +386,96 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 /* Calmer spacing everywhere */
 .lemyband{padding:88px 0}.calc{padding:88px 0}.plans{padding:88px 0}.final{padding:96px 0 72px}
 @media (max-width:600px){.showcase,.about{padding:64px 0}.good{padding:8px 0 64px}.lemyband,.calc,.plans{padding:64px 0}.final{padding:72px 0 56px}}
+
+/* ===== Phones: less scrolling ===== */
+.jump,.getbar,.readmore{display:none}
+@media (max-width:760px){
+  html{scroll-padding-top:112px}
+  .nav .btn.small{display:none}
+  .nav .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 18px 10px;-webkit-overflow-scrolling:touch}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:0 0 auto;text-decoration:none;color:var(--ink2);font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:999px;background:var(--paper)}
+  .jump a[aria-current="true"]{background:var(--btn);color:var(--btnText)}
+  .nav .wrap{height:56px}
+  .getbar{display:flex;align-items:center;gap:12px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;
+    background:var(--paper);border-radius:999px;padding:6px 18px 6px 6px;box-shadow:0 14px 40px -10px rgba(23,25,43,.45);
+    transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .getbar.show{transform:none}
+  .getbar .btn{flex:1;padding:14px 18px}
+  .getbar span{font-weight:800;color:var(--ring)}
+  footer{padding-bottom:110px}
+}
+@media (max-width:600px){
+  /* Hero: everything on the first screen */
+  .hero{padding:16px 0 28px}
+  .hero h1{font-size:clamp(2.5rem,12vw,3.2rem)}
+  .hero .sub{font-size:1.02rem;margin:14px 0 18px}
+  .ctas .btn.light{display:none}
+  .stage{max-width:320px;margin:4px auto 0}
+  .chip.c1,.chip.c3{display:none}
+  .note{font-size:.85rem}
+  /* At a glance: one swipeable row */
+  .proof .wrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;padding:0}
+  .proof .wrap::-webkit-scrollbar{display:none}
+  .proof .wrap>div,.proof .wrap>div:nth-child(odd),.proof .wrap>div:nth-child(n+3){flex:0 0 46%;scroll-snap-align:start;border-top:0;border-left:1px solid var(--line);padding:14px 16px}
+  .proof .wrap>div:first-child{border-left:0;padding-left:18px}
+  /* Features: shorter phone, tighter text */
+  .head .lead{display:none}
+  .ftabs{margin-top:18px}
+  .fpanels{margin-top:14px;border-radius:28px}
+  .fpanel{padding:24px 20px 0;gap:18px}
+  .ftext h3{font-size:1.6rem}
+  .ftext .lead{font-size:1rem;margin-top:10px}
+  .ticks li{margin:8px 0;font-size:.97rem}
+  .fphone .phone{max-width:210px}
+  .fphone .phone .screen{aspect-ratio:540/760}
+  .fpanel .nextfeast{margin-top:16px;padding:12px 14px}
+  /* Lemy: smaller stage, items alongside */
+  .lemyband h2{font-size:2.3rem}
+  .lemyband .lead{font-size:1rem;margin-top:12px}
+  .builder{margin-top:22px}
+  .bstage{max-width:230px}
+  .wearing{font-size:1rem;margin-top:8px;min-height:0;text-align:center}
+  .bactions{margin-top:12px}
+  .bactions .btn{padding:11px 16px;font-size:.95rem}
+  .facts{display:none}
+  .lemy-more{margin-top:24px;grid-auto-columns:72%}
+  .lemy-more img{aspect-ratio:16/10}
+  .lemy-more figcaption{padding:12px 14px 16px;font-size:.88rem}
+  /* Calculator: three across for age, height and weight */
+  .calc .grid{margin-top:20px;gap:16px}
+  .form{grid-template-columns:repeat(3,1fr);column-gap:10px;padding:20px}
+  .form .m-wide,.form .wide{grid-column:1/-1}
+  .form .field{margin-bottom:16px}
+  .num{padding:0 10px;height:46px}
+  .num input{width:100%;font-size:1.05rem}
+  .num span{font-size:.85rem}
+  .row{flex-wrap:nowrap;gap:6px}
+  .result{padding:22px}
+  .result .big{font-size:3rem}
+  .result dl{margin-top:16px;gap:10px}
+  .result dd{font-size:1.1rem}
+  /* Pricing: swipe between the two */
+  .plans .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;margin:22px -18px 0;padding:0 18px}
+  .plans .grid::-webkit-scrollbar{display:none}
+  .plan{flex:0 0 86%;scroll-snap-align:center;padding:24px}
+  .plan h3{font-size:1.5rem}
+  /* Story: first part, then Read the rest */
+  .more{display:none}
+  .more.open{display:block}
+  .readmore{display:inline-flex;margin:4px 0 8px}
+  .story p{font-size:1.02rem}
+  /* Privacy: swipe the three cards */
+  .privacy-card{padding:22px 0 22px 22px;border-radius:28px}
+  .privacy-card h2{font-size:1.7rem;padding-right:22px}
+  .plist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding-right:22px;margin-top:12px}
+  .plist::-webkit-scrollbar{display:none}
+  .plist div{flex:0 0 78%;scroll-snap-align:start;border-top:0;padding:16px;border-radius:20px;background:rgba(255,255,255,.07)}
+  .good .faq h2{font-size:1.7rem;margin-top:24px}
+  .faq summary{padding:16px 52px 16px 20px;font-size:1.02rem}
+  .faq summary::after{right:20px}
+  h2{font-size:clamp(1.9rem,8.5vw,2.3rem)}
+}
 </style>
 </head>
 <body>
@@ -399,6 +489,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <nav aria-label="Sections"><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
     <a class="btn small" href="https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk" data-get>Download</a>
   </div>
+  <nav class="jump" aria-label="Jump to a section"><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
 </header>
 
 <main id="top">
@@ -551,10 +642,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <p class="lead" style="font-size:1.2rem;color:var(--ink2);margin-top:16px">The same sums Lemy uses for your daily calories, right here. Nothing you type leaves this page.</p>
     <div class="grid">
       <form class="form" id="calcForm" onsubmit="return false">
-        <fieldset class="field"><legend>Units</legend>
+        <fieldset class="field m-wide"><legend>Units</legend>
           <div class="seg"><input type="radio" name="units" id="u-m" value="metric" checked><label for="u-m">kg and cm</label><input type="radio" name="units" id="u-i" value="imperial"><label for="u-i">Stone and feet</label></div>
         </fieldset>
-        <fieldset class="field"><legend>Sex</legend>
+        <fieldset class="field m-wide"><legend>Sex</legend>
           <div class="seg"><input type="radio" name="sex" id="s-f" value="female" checked><label for="s-f">Female</label><input type="radio" name="sex" id="s-m" value="male"><label for="s-m">Male</label></div>
         </fieldset>
         <div class="field"><label for="age">Age</label><div class="row"><div class="num"><input id="age" name="age" type="number" inputmode="numeric" min="18" max="100" value="35"><span>years</span></div></div></div>
@@ -566,7 +657,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
           <div class="row" data-metric><div class="num"><input id="kg" name="kg" type="number" inputmode="decimal" value="85"><span>kg</span></div></div>
           <div class="row" data-imperial hidden><div class="num"><input name="st" type="number" inputmode="numeric" value="13" aria-label="Stone"><span>st</span></div><div class="num"><input name="lb" type="number" inputmode="numeric" value="6" aria-label="Pounds"><span>lb</span></div></div>
         </div>
-        <div class="field"><label for="activity">Your day</label>
+        <div class="field m-wide"><label for="activity">Your day</label>
           <select id="activity" name="activity"><option value="0.10">Mostly sitting</option><option value="0.20" selected>Mix of sitting and standing</option><option value="0.30">On my feet most of the day</option><option value="0.40">Physical or manual work</option></select>
         </div>
         <div class="field wide"><label for="steps">Steps on a normal day: <span id="stepsOut">6,000 steps</span></label>
@@ -632,8 +723,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="story">
       <h2 id="about-h">Why I made Lemy.</h2>
       <p>It started with weighing my daughter. On the scales at home, you weigh yourself first, write it down, then step back on with her in your arms and take one from the other. Out of curiosity I put my own number into the NHS BMI calculator, and there it was: I'd tipped into overweight without even noticing.</p>
+      <div class="more" id="storyMore">
       <p>So I went looking for an app. The ones that did what I wanted were free to download and then wanted a subscription before they'd do anything useful. The rest didn't know what was in a UK cupboard, couldn't cope with a Friday takeaway, and treated one bad day like failure.</p>
       <p>So I built the one I wanted. UK food, honest numbers, a leopard cub to keep me going, and everything you need to lose weight free. It started as something for me and my family. Now it's for anyone who's stood on the scales and got a surprise.</p>
+      </div>
+      <button class="btn light readmore" type="button" id="readMore" aria-expanded="false" aria-controls="storyMore">Read the rest</button>
       <p class="sign"><b>Matthew Wood</b>Made Lemy, in Aberdeen</p>
     </div>
   </div>
@@ -679,6 +773,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </footer>
 
+<div class="getbar" id="getbar"><a class="btn" href="https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk" data-get>Download for Android</a><span>Free</span></div>
 <script src="lemy-art.js"></script>
 <script>
 // Once Lemy is on Google Play, put its address here and every download button goes there instead.
@@ -733,6 +828,19 @@ const PLAY_URL = '';
     new IntersectionObserver(e => live = e[0].isIntersecting, { threshold: .4 }).observe(ph);
     if (!reduce) setInterval(() => { if (live && !held && !document.hidden) go((n + 1) % imgs.length); }, 3600);
   });
+  // Phones: Download bar once the hero's gone, and the jump link for the section you're in
+  const bar = document.getElementById('getbar'), hero = document.querySelector('.hero');
+  if (bar && hero) new IntersectionObserver(e => bar.classList.toggle('show', !e[0].isIntersecting), { threshold: 0 }).observe(hero);
+  const jumps = [...document.querySelectorAll('.jump a')];
+  const secs = jumps.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const jumpObs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    jumps.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.setAttribute('aria-current', on);
+      if (on) { const j = a.parentElement; j.scrollTo({ left: a.offsetLeft - (j.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); } }); }),
+    { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(sec => jumpObs.observe(sec));
+  const rm = document.getElementById('readMore'), more = document.getElementById('storyMore');
+  if (rm && more) rm.addEventListener('click', () => { const open = more.classList.toggle('open'); rm.setAttribute('aria-expanded', open); rm.textContent = open ? 'Show less' : 'Read the rest'; });
+
   // Feature tabs: click, or arrow keys along the row
   const ftabs = [...document.querySelectorAll('.ftabs [role=tab]')];
   const pick = t => { ftabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
