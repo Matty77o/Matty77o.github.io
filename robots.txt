@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matty77o.github.io/sitemap.xml
