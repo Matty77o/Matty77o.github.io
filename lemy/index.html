@@ -486,10 +486,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#DCE1EE" stroke-width="5"/><circle cx="16" cy="16" r="12" fill="none" stroke="#23B26D" stroke-width="5" stroke-linecap="round" stroke-dasharray="56 100" transform="rotate(-90 16 16)"/></svg>
       Lemy
     </a>
-    <nav aria-label="Sections"><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="help/">Help</a></nav>
     <a class="btn small" href="https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk" data-get>Download</a>
   </div>
-  <nav class="jump" aria-label="Jump to a section"><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+  <nav class="jump" aria-label="Jump to a section"><a href="#features">Features</a><a href="#lemy">Lemy</a><a href="#calculator">Calories</a><a href="#plus">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="help/">Help</a></nav>
 </header>
 
 <main id="top">
@@ -578,7 +578,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="ftabs" role="tablist" aria-label="Parts of the app"><button type="button" role="tab" id="t-food" aria-controls="p-food" aria-selected="true">Food</button><button type="button" role="tab" id="t-shops" aria-controls="p-shops" aria-selected="false" tabindex="-1">Shops and takeaways</button><button type="button" role="tab" id="t-move" aria-controls="p-move" aria-selected="false" tabindex="-1">Move</button><button type="button" role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button type="button" role="tab" id="t-gp" aria-controls="p-gp" aria-selected="false" tabindex="-1">Your GP</button><button type="button" role="tab" id="t-feast" aria-controls="p-feast" aria-selected="false" tabindex="-1">Feast days</button></div>
     <div class="fpanels">
       <article class="fpanel" id="p-food" role="tabpanel" aria-labelledby="t-food">
-        <div class="ftext"><h3>Logging that doesn't feel like homework.</h3><p class="lead">Built round what's actually in UK cupboards, so the thing you ate is usually already there.</p><ul class="ticks"><li>Search UK foods and supermarket products, or scan the barcode</li><li>Copy yesterday's breakfast, or a whole day, in one tap</li><li>Recipes, a meal planner and a shopping list that knows what you've got in</li></ul></div>
+        <div class="ftext"><h3>Logging that doesn't feel like homework.</h3><p class="lead">Built round what's actually in UK cupboards, so the thing you ate is usually already there.</p><ul class="ticks"><li>Search UK foods and supermarket products, or scan the barcode</li><li>Copy yesterday's breakfast, or a whole day, in one tap</li><li>Recipes, a meal planner and a shopping list that knows what you've got in</li><li>Optional AI: snap your plate or a menu and Lemy names the foods (<a href="help/#ai">free to set up</a>)</li></ul></div>
         <div class="fphone"><div class="phone" data-cycle><div class="screen"><img src="img/screen-diary.webp" alt="The diary with calories, macros and breakfast logged" loading="lazy" class="on"><img src="img/screen-add-food.webp" alt="Adding food: search UK foods, scan a barcode or enter a label" loading="lazy"><img src="img/screen-meal-plan.webp" alt="The week's meal plan" loading="lazy"></div></div></div>
       </article>
       <article class="fpanel" id="p-shops" role="tabpanel" aria-labelledby="t-shops" hidden>
@@ -749,6 +749,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <details><summary>Where's my data kept?</summary><p>On your phone. There's no account and no Lemy server. You can make an encrypted backup if you want one, and delete everything in one go.</p></details>
 <details><summary>Does it work with Samsung Health or Google Fit?</summary><p>Yes, through Health Connect. Lemy can read your steps, workouts, weight and sleep, and save what you log back.</p></details>
 <details><summary>Which shops does Lemy work in?</summary><p>Sainsbury's, Tesco, Asda, Morrisons, Waitrose, Ocado, M&amp;S, Iceland, Co-op, Aldi and Lidl, plus Uber Eats, Deliveroo and Just Eat. You turn Lemy on once in your phone's settings, and they only read the screen in those apps.</p></details>
+<details><summary>What are the AI features, and how do I turn them on?</summary><p>They're optional: take a photo of your plate or a menu and Lemy names the foods, type a list of foods for the scheduler, or get fresh recipe ideas. They run on your own free Cloudflare account, which takes about 10 minutes to set up once. <a href="help/#ai">Follow the step-by-step guide</a>.</p></details>
+<details><summary>I'm stuck installing or setting something up</summary><p>There are plain, one-step-at-a-time guides for installing, updating, Lemy in shop apps, Health Connect, AI, access codes and backups. <a href="help/">Open the help guides</a>.</p></details>
 <details><summary>Is it only for UK food?</summary><p>It's built UK-first, with UK supermarket products and UK label rules, but barcodes work for anything on Open Food Facts.</p></details>
 <details><summary>When will it be on Google Play?</summary><p>Soon. Until then you can download it from GitHub, and it'll move to Google Play without losing anything.</p></details>
 <details><summary>Is it medical advice?</summary><p>No. Lemy isn't a medical device and never tells you what medicine to take. Always follow your doctor's advice.</p></details>
@@ -761,7 +763,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <h2 id="final-h">Lemy's waiting in the cave.</h2>
     <p>Free for Android.<span data-apk-only> Coming to Google Play.</span></p>
     <div class="ctas"><a class="btn" href="https://github.com/Matty77o/Lemy/releases/latest/download/Lemy.apk" data-get>Download for Android</a></div>
-    <p class="note" data-apk-only>The download starts straight away. Open Lemy.apk when it's finished, and your phone will ask you to allow the install.</p>
+    <p class="note" data-apk-only>The download starts straight away. Open Lemy.apk when it's finished, and your phone will ask you to allow the install. <a href="help/#install">Step-by-step install guide</a>.</p>
   </div>
 </section>
 </main>
@@ -769,7 +771,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <footer>
   <div class="wrap">
     <span>Lemy: Calorie &amp; Step Buddy, made by Matthew Wood in Aberdeen.</span>
-    <span><a href="https://github.com/Matty77o/Lemy/blob/main/PRIVACY.md">Privacy policy</a> &nbsp; <a href="https://github.com/Matty77o/Lemy/issues">Contact</a> &nbsp; <a href="/">More apps</a></span>
+    <span><a href="help/">Help</a> &nbsp; <a href="https://github.com/Matty77o/Lemy/blob/main/PRIVACY.md">Privacy policy</a> &nbsp; <a href="https://github.com/Matty77o/Lemy/issues">Contact</a> &nbsp; <a href="/">More apps</a></span>
   </div>
 </footer>
 

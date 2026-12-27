@@ -1,0 +1,238 @@
+// Lemy food photo worker (Cloudflare Workers + Workers AI).
+//
+// The app sends one photo; this returns what foods it can see and a rough weight for each (/analyse),
+// or, for a menu photo, the dishes and any calories printed on the menu (/menu), or new recipe ideas (/recipes) built
+// only from a list of UK food data ingredients the app sends.
+// It never returns calories or nutrients: Lemy looks those up in UK food data and you confirm before logging.
+// Photos are not stored or logged here. The model (Llama 3.2 11B Vision) is listed by Cloudflare as zero data retention.
+//
+// Needs, in the Worker's settings:
+//   Binding:  Workers AI, variable name AI
+//   Secret:   APP_KEY  (a long random password; the same one goes into Lemy → Me → AI photos and ideas)
+
+const MODEL = "@cf/meta/llama-3.2-11b-vision-instruct";
+const TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"; // recipe ideas (text only)
+const MAX_IMAGE_CHARS = 2_800_000; // about 2 MB of photo once base64-encoded
+
+const PROMPT = `You are helping someone log food in the UK.
+Look at the photo and list each separate food or drink you can see.
+For each one give a short, plain UK name (for example "baked beans", "white toast", "fried egg", "cup of tea with milk")
+and your best estimate of the weight in grams as served. Estimate drinks in millilitres as grams.
+Reply with JSON only, no other text, in exactly this shape:
+{"items":[{"name":"...","grams":123,"confidence":"high"}],"notes":"..."}
+confidence must be "high", "medium" or "low".
+Do not give calories, nutrients or health advice.
+If the photo shows no food or drink, reply {"items":[],"notes":"No food found"}.`;
+
+const MENU_PROMPT = `This is a photo of a restaurant, cafe or takeaway menu in the UK.
+Read it and list the dishes you can see, exactly as written.
+If the menu prints calories (kcal) next to a dish, copy that number exactly. If no calories are printed for a dish, use null.
+Never estimate or invent calories.
+Also give the restaurant's name if it's shown on the menu, otherwise null.
+Reply with JSON only, no other text, in exactly this shape:
+{"restaurant":"...","dishes":[{"name":"...","printedKcal":512}]}
+List at most 40 dishes. If it isn't a menu, reply {"restaurant":null,"dishes":[]}.`;
+
+/**
+ * Recipe ideas. The app sends the meal, cuisines, names of foods the person already has, recipe names to avoid, and a
+ * fixed list of ingredients (UK food data codes). The model may only use those codes, so the app can work out the
+ * nutrition itself; anything the model says about calories is ignored.
+ */
+function recipePrompt(b) {
+  const list = b.ingredients.map((i) => `${i.code}: ${i.name}`).join("\n");
+  return `You write simple, everyday home recipes for a family in the UK.
+Write ${b.count} different ${b.meal} recipes. Cuisines to choose from: ${b.cuisines.join(", ")}.
+${b.have.length ? `Where it makes sense, use foods they already have: ${b.have.join(", ")}.` : ""}
+${b.avoid.length ? `Do not repeat these: ${b.avoid.join(", ")}.` : ""}
+${b.dislike.length ? `Never include any of these (someone doesn't like them): ${b.dislike.join(", ")}.` : ""}
+${b.kitchen ? `Their kitchen has only: ${b.kitchen}. Every step must use only this equipment. Give fan oven temperatures if it's a fan oven, and hob levels (not "medium heat") if the hob has levels. If there's no toaster or separate grill, say what to use instead.` : ""}
+Each ${b.meal === "snack" ? "snack is for 2 people and must be very quick" : b.meal === "dinner" ? "dinner serves 4" : "recipe serves 2"}.
+Main ingredients must come ONLY from this list, using the code and a sensible weight in grams for the whole recipe:
+${list}
+Small amounts of herbs, spices, stock cubes, garlic, sauces or water go in "extras" instead (no weights).
+Use authentic dish names (with an English description in brackets if the name isn't English).
+Do not give calories, nutrients or health claims.
+Reply with JSON only, no other text, exactly in this shape:
+{"recipes":[{"name":"...","cuisine":"...","minutes":30,"ingredients":[{"code":"...","shop":"plain shopping name","grams":200}],"extras":["..."],"steps":["..."]}]}`;
+}
+
+function parseRecipes(text, allowed, cuisines) {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) return [];
+  let data;
+  try { data = JSON.parse(text.slice(start, end + 1)); } catch { return []; }
+  return (Array.isArray(data.recipes) ? data.recipes : []).slice(0, 8).map((r) => {
+    if (!r || typeof r.name !== "string") return null;
+    const ings = (Array.isArray(r.ingredients) ? r.ingredients : [])
+      .filter((i) => i && allowed.has(String(i.code)) && Number(i.grams) > 0)
+      .slice(0, 12)
+      .map((i) => ({ code: String(i.code), shop: String(i.shop || "").slice(0, 60), grams: Math.min(Math.round(Number(i.grams)), 2000) }));
+    const steps = (Array.isArray(r.steps) ? r.steps : []).filter((s) => typeof s === "string").slice(0, 10).map((s) => s.slice(0, 300));
+    if (ings.length < 1 || steps.length < 1) return null;
+    const cuisine = cuisines.includes(r.cuisine) ? r.cuisine : cuisines[0];
+    return {
+      name: r.name.trim().slice(0, 80), cuisine, minutes: Math.min(Math.max(Number(r.minutes) || 20, 1), 240), ingredients: ings,
+      extras: (Array.isArray(r.extras) ? r.extras : []).filter((e) => typeof e === "string").slice(0, 8).map((e) => e.slice(0, 60)), steps,
+    };
+  }).filter(Boolean);
+}
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+}
+
+function authorised(req, env) {
+  const key = req.headers.get("x-leanline-key") || "";
+  return typeof env.APP_KEY === "string" && env.APP_KEY.length >= 24 && key === env.APP_KEY;
+}
+
+/** Pulls the first JSON object out of the model's reply and keeps only sensible fields. */
+function parseItems(text) {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) return { items: [], notes: "Couldn't read the reply" };
+  let data;
+  try { data = JSON.parse(text.slice(start, end + 1)); } catch { return { items: [], notes: "Couldn't read the reply" }; }
+  const items = (Array.isArray(data.items) ? data.items : [])
+    .filter((i) => i && typeof i.name === "string" && i.name.trim().length > 0)
+    .slice(0, 12)
+    .map((i) => ({
+      name: i.name.trim().slice(0, 80),
+      grams: Number.isFinite(Number(i.grams)) ? Math.min(Math.max(Math.round(Number(i.grams)), 1), 3000) : null,
+      confidence: ["high", "medium", "low"].includes(i.confidence) ? i.confidence : "low",
+    }));
+  return { items, notes: typeof data.notes === "string" ? data.notes.slice(0, 200) : "" };
+}
+
+/** Menu reply: names as written, and calories only where the menu printed them. */
+function parseMenu(text) {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) return { restaurant: null, dishes: [] };
+  let data;
+  try { data = JSON.parse(text.slice(start, end + 1)); } catch { return { restaurant: null, dishes: [] }; }
+  const dishes = (Array.isArray(data.dishes) ? data.dishes : [])
+    .filter((d) => d && typeof d.name === "string" && d.name.trim().length > 0)
+    .slice(0, 40)
+    .map((d) => {
+      const k = Number(d.printedKcal);
+      return { name: d.name.trim().slice(0, 100), printedKcal: Number.isFinite(k) && k > 0 && k < 5000 ? Math.round(k) : null };
+    });
+  return { restaurant: typeof data.restaurant === "string" ? data.restaurant.slice(0, 80) : null, dishes };
+}
+
+async function readImage(req) {
+  let body;
+  try { body = await req.json(); } catch { return null; }
+  const image = typeof body.image === "string" ? body.image : "";
+  if (!image.startsWith("data:image/") || image.length > MAX_IMAGE_CHARS) return null;
+  return image;
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+
+    // Health check, so the app's "Test" button can tell you the address and key are right.
+    if (url.pathname === "/ping") {
+      if (!authorised(req, env)) return json({ ok: false, error: "Wrong or missing key" }, 403);
+      return json({ ok: true, model: MODEL });
+    }
+
+    // One-off: Meta's licence has to be accepted once before the vision model can be used.
+    if (url.pathname === "/setup" && req.method === "POST") {
+      if (!authorised(req, env)) return json({ ok: false, error: "Wrong or missing key" }, 403);
+      await env.AI.run(MODEL, { prompt: "agree" });
+      return json({ ok: true, message: "Licence accepted. You can use photo logging now." });
+    }
+
+    if (url.pathname === "/menu" && req.method === "POST") {
+      if (!authorised(req, env)) return json({ ok: false, error: "Wrong or missing key" }, 403);
+      const image = await readImage(req);
+      if (!image) return json({ ok: false, error: "Image missing or too large" }, 413);
+      try {
+        const result = await env.AI.run(MODEL, { messages: [{ role: "user", content: MENU_PROMPT }], image, max_tokens: 1200, temperature: 0.1 });
+        const text = typeof result?.response === "string" ? result.response : JSON.stringify(result?.response ?? "");
+        return json({ ok: true, ...parseMenu(text) });
+      } catch (e) {
+        return json({ ok: false, error: "The menu reader is unavailable right now" }, 502);
+      }
+    }
+
+    if (url.pathname === "/parse-foods" && req.method === "POST") {
+      if (!authorised(req, env)) return json({ ok: false, error: "Wrong or missing key" }, 403);
+      let b;
+      try { b = await req.json(); } catch { return json({ ok: false, error: "Send JSON" }, 400); }
+      const text = typeof b.text === "string" ? b.text.slice(0, 2000) : "";
+      if (!text.trim()) return json({ ok: false, error: "Nothing to read" }, 400);
+      const prompt = `Turn this list of foods someone wants to eat this week into JSON. Keep their wording for each food.
+For each food give: "name", "day" (one of Mon, Tue, Wed, Thu, Fri, Sat, Sun, or null if they didn't say), "times" (how many times this week, default 1),
+and "kcal" ONLY if they wrote the calories themselves (otherwise null). Never estimate calories.
+Reply with JSON only: {"foods":[{"name":"...","day":null,"times":1,"kcal":null}]}
+List: ${text}`;
+      try {
+        const result = await env.AI.run(TEXT_MODEL, { messages: [{ role: "user", content: prompt }], max_tokens: 1500, temperature: 0.1 });
+        const out = typeof result?.response === "string" ? result.response : JSON.stringify(result?.response ?? "");
+        const s = out.indexOf("{"), e = out.lastIndexOf("}");
+        let data = {};
+        try { data = JSON.parse(out.slice(s, e + 1)); } catch { data = {}; }
+        const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const foods = (Array.isArray(data.foods) ? data.foods : []).slice(0, 30).filter((f) => f && typeof f.name === "string" && f.name.trim())
+          .map((f) => {
+            const k = Number(f.kcal);
+            // Only keep calories that actually appear in what they typed.
+            const typed = Number.isFinite(k) && k > 0 && text.includes(String(Math.round(k)));
+            return { name: f.name.trim().slice(0, 60), day: days.includes(f.day) ? f.day : null, times: Math.min(Math.max(Math.round(Number(f.times) || 1), 1), 7), kcal: typed ? Math.round(k) : null };
+          });
+        return json({ ok: true, foods });
+      } catch (e) {
+        return json({ ok: false, error: "Couldn't read the list right now" }, 502);
+      }
+    }
+
+    if (url.pathname === "/recipes" && req.method === "POST") {
+      if (!authorised(req, env)) return json({ ok: false, error: "Wrong or missing key" }, 403);
+      let b;
+      try { b = await req.json(); } catch { return json({ ok: false, error: "Send JSON" }, 400); }
+      const strs = (a, n, len) => (Array.isArray(a) ? a : []).filter((x) => typeof x === "string").slice(0, n).map((x) => x.slice(0, len));
+      const meal = ["breakfast", "lunch", "dinner", "snack"].includes(b.meal) ? b.meal : "dinner";
+      const ingredients = (Array.isArray(b.ingredients) ? b.ingredients : []).filter((i) => i && typeof i.code === "string" && typeof i.name === "string")
+        .slice(0, 250).map((i) => ({ code: i.code.slice(0, 10), name: i.name.slice(0, 70) }));
+      const cuisines = strs(b.cuisines, 12, 30);
+      if (!ingredients.length || !cuisines.length) return json({ ok: false, error: "Missing ingredients or cuisines" }, 400);
+      const body = { meal, cuisines, ingredients, have: strs(b.have, 60, 50), avoid: strs(b.avoid, 40, 80), dislike: strs(b.dislike, 30, 40), kitchen: typeof b.kitchen === "string" ? b.kitchen.slice(0, 400) : "", count: Math.min(Math.max(Number(b.count) || 3, 1), 6) };
+      try {
+        const result = await env.AI.run(TEXT_MODEL, { messages: [{ role: "user", content: recipePrompt(body) }], max_tokens: 3500, temperature: 0.8 });
+        const text = typeof result?.response === "string" ? result.response : JSON.stringify(result?.response ?? "");
+        return json({ ok: true, recipes: parseRecipes(text, new Set(ingredients.map((i) => i.code)), cuisines) });
+      } catch (e) {
+        return json({ ok: false, error: "Recipe ideas are unavailable right now" }, 502);
+      }
+    }
+
+    if (url.pathname !== "/analyse" || req.method !== "POST") return json({ ok: false, error: "Not found" }, 404);
+    if (!authorised(req, env)) return json({ ok: false, error: "Wrong or missing key" }, 403);
+
+    let body;
+    try { body = await req.json(); } catch { return json({ ok: false, error: "Send JSON with an image" }, 400); }
+    const image = typeof body.image === "string" ? body.image : "";
+    if (!image.startsWith("data:image/") || image.length > MAX_IMAGE_CHARS) {
+      return json({ ok: false, error: "Image missing or too large" }, 413);
+    }
+
+    try {
+      const result = await env.AI.run(MODEL, {
+        messages: [{ role: "user", content: PROMPT }],
+        image,
+        max_tokens: 500,
+        temperature: 0.1,
+      });
+      const text = typeof result?.response === "string" ? result.response : JSON.stringify(result?.response ?? "");
+      return json({ ok: true, ...parseItems(text) });
+    } catch (e) {
+      // No photo content is ever included in errors or logs.
+      return json({ ok: false, error: "The food recogniser is unavailable right now" }, 502);
+    }
+  },
+};
