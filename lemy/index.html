@@ -229,7 +229,7 @@ p{margin:0 0 1em;max-width:60ch}
 .field > label,.field legend{display:block;font-weight:700;margin-bottom:8px}
 .seg{display:inline-flex;background:var(--mist);border-radius:999px;padding:4px;gap:2px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--ink2)}
+.seg label{padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--ink2);white-space:nowrap}
 .seg input:checked + label{background:var(--btn);color:var(--btnText)}
 .seg input:focus-visible + label{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -389,7 +389,7 @@ footer{padding:40px 0 60px;color:var(--ink2);font-size:.95rem}
 @media (max-width:600px){.showcase,.about{padding:64px 0}.good{padding:8px 0 64px}.lemyband,.calc,.plans{padding:64px 0}.final{padding:72px 0 56px}}
 
 /* ===== Phones: less scrolling ===== */
-.jump,.getbar,.readmore{display:none}
+.nav .jump,.getbar,.readmore{display:none}
 @media (max-width:760px){
   html{scroll-padding-top:112px}
   .nav .btn.small{display:none}
@@ -704,7 +704,7 @@ footer .fine-print{display:block;margin-top:34px;font-size:.85rem}
           <div class="row" data-imperial hidden><div class="num"><input name="st" type="number" inputmode="numeric" value="13" aria-label="Stone"><span>st</span></div><div class="num"><input name="lb" type="number" inputmode="numeric" value="6" aria-label="Pounds"><span>lb</span></div></div>
         </div>
         <div class="field m-wide"><label for="activity">Your day</label>
-          <select id="activity" name="activity"><option value="0.10">Mostly sitting</option><option value="0.20" selected>Mix of sitting and standing</option><option value="0.30">On my feet most of the day</option><option value="0.40">Physical or manual work</option></select>
+          <select id="activity" name="activity"><option value="0.10">Mostly sitting</option><option value="0.20" selected>Sitting and standing</option><option value="0.30">On my feet a lot</option><option value="0.40">Physical work</option></select>
         </div>
         <div class="field wide"><label for="steps">Steps on a normal day: <span id="stepsOut">6,000 steps</span></label>
           <input id="steps" name="steps" type="range" min="1000" max="20000" step="500" value="6000">
@@ -756,6 +756,7 @@ footer .fine-print{display:block;margin-top:34px;font-size:.85rem}
           <li>Deeper insights and longer reports</li>
           <li>Unlimited GP reports, and pick your own feast days</li>
           <li>Lemy's photo booth, GIFs and every snack game</li>
+          <li>Your dressed-up Lemy on your home screen</li>
         </ul>
       </div>
     </div>
