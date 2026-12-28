@@ -87,6 +87,7 @@ footer a{color:inherit}
     <li><a href="#shops"><span aria-hidden="true">🛒</span>Lemy in shop and takeaway apps</a></li>
     <li><a href="#health"><span aria-hidden="true">👟</span>Steps from Samsung Health or Google Fit</a></li>
     <li><a href="#ai"><span aria-hidden="true">📷</span>Turn on AI photos and ideas</a></li>
+    <li><a href="#friends"><span aria-hidden="true">👫</span>Start a friend group</a></li>
     <li><a href="#plus"><span aria-hidden="true">⭐</span>Use an access code for Plus</a></li>
     <li><a href="#backup"><span aria-hidden="true">💾</span>Back up and restore</a></li>
   </ul>
@@ -236,6 +237,59 @@ footer a{color:inherit}
     </div>
   </details>
 
+  <!-- ===================== Friend groups ===================== -->
+  <details class="guide" id="friends">
+    <summary><h2>Start a friend group</h2><p>Race other households. About 5 minutes, once. Only the person starting the group does this.</p></summary>
+    <div class="body">
+      <h3>What it does</h3>
+      <p>Challenges already work between everyone in your household. A friend group lets other households join in too. Nobody shares a password or database login: the group lives on your Lemy Worker (the same one as AI photos), and each phone's numbers are locked with the group code before they leave the phone, so even the Worker can't read them.</p>
+      <p>Only challenge numbers are shared: steps, calories burnt from activity, workout minutes, distance and workouts, with a first name. Never food, weight, health, or your lists and recipes.</p>
+
+      <h3>You'll need</h3>
+      <ul>
+        <li>Household sync set up in Lemy.</li>
+        <li>Your Lemy Worker already working. If it isn't, follow <a href="#ai">Turn on AI photos and ideas</a> first.</li>
+      </ul>
+
+      <h3>Part 1: give your Worker somewhere to keep the scores</h3>
+      <ol class="steps">
+        <li>Go to <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">dash.cloudflare.com</a> and log in.</li>
+        <li>On the left, tap <b class="ui">Storage &amp; Databases</b>, then <b class="ui">KV</b>. (On a phone, tap the menu button first.)</li>
+        <li>Tap <b class="ui">Create</b>. For the name, type <b class="ui">lemy-friends</b>, then tap <b class="ui">Add</b>.</li>
+      </ol>
+
+      <h3>Part 2: connect it to your Worker</h3>
+      <ol class="steps">
+        <li>On the left, tap <b class="ui">Workers &amp; Pages</b>, then tap your Lemy Worker.</li>
+        <li>Tap <b class="ui">Settings</b> (or <b class="ui">Bindings</b>), find <b class="ui">Bindings</b> and tap <b class="ui">Add</b>.</li>
+        <li>Choose <b class="ui">KV namespace</b>. Where it asks for a variable name, type <b class="ui">FRIENDS</b> in capital letters. Pick <b class="ui">lemy-friends</b> from the list. Tap <b class="ui">Add binding</b> (or <b class="ui">Deploy</b>).</li>
+      </ol>
+
+      <h3>Part 3: update the Worker's code</h3>
+      <p>The newest Lemy code knows about friend groups. If you set your Worker up before 28 December 2026, put the new code in:</p>
+      <ol class="steps">
+        <li>In your Worker, tap <b class="ui">Edit code</b>.</li>
+        <li>Delete everything in the box, then paste in the new code. <button type="button" class="copy" id="copyFriendsCode">Copy the Lemy code</button><span class="done" id="friendsCopied"></span></li>
+        <li>Tap <b class="ui">Deploy</b>.</li>
+      </ol>
+
+      <h3>Part 4: start the group in Lemy</h3>
+      <ol class="steps">
+        <li>In Lemy, tap <b class="ui">Me</b>, then <b class="ui">Challenges</b>.</li>
+        <li>Scroll to <b class="ui">Friend group</b> and tap <b class="ui">Start a group</b>.</li>
+        <li>Tap <b class="ui">Invite a friend</b> and send the message by WhatsApp, text or email.</li>
+        <li>Your friend opens Lemy → <b class="ui">Me</b> → <b class="ui">Challenges</b> → <b class="ui">Join with an invite</b>, and pastes the whole message. They don't need a Worker of their own.</li>
+      </ol>
+
+      <h3>If something goes wrong</h3>
+      <dl class="trouble">
+        <dt>It says friend groups aren't switched on</dt><dd>The storage isn't connected yet. Check Part 2: the variable name must be FRIENDS in capitals. Tap Deploy afterwards.</dd>
+        <dt>It says "Not found"</dt><dd>The Worker still has the old code. Do Part 3.</dd>
+        <dt>Your friend's invite says the group doesn't exist</dt><dd>Ask them to copy the whole message again; it must include the line starting LEMYFRIENDS2.</dd>
+      </dl>
+    </div>
+  </details>
+
   <!-- ===================== Plus ===================== -->
   <details class="guide" id="plus">
     <summary><h2>Use an access code for Plus</h2><p>If someone has given you a code.</p></summary>
@@ -295,6 +349,16 @@ footer a{color:inherit}
     pw.textContent = [...b].map(n => chars[n % chars.length]).join(''); pw.hidden = false; copyPw.hidden = false; pwDone.textContent = '';
   });
   copyPw.addEventListener('click', () => copy(pw.textContent, pwDone, '✓ Copied. Keep it in a note too.'));
+})();
+</script>
+<script>
+(() => {
+  const b = document.getElementById('copyFriendsCode'), d = document.getElementById('friendsCopied');
+  if (!b) return;
+  b.addEventListener('click', async () => {
+    try { const t = await (await fetch('/lemy/worker.js', { cache: 'no-store' })).text(); await navigator.clipboard.writeText(t); d.textContent = 'Copied. Now paste it into Cloudflare.'; }
+    catch (e) { d.textContent = 'Couldn\'t copy. Open matty77o.github.io/lemy/worker.js and copy it from there.'; }
+  });
 })();
 </script>
 </body>
