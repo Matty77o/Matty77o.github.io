@@ -396,7 +396,9 @@ footer{padding:40px 0 60px;color:var(--ink2);font-size:.95rem}
   .nav .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 18px 10px;-webkit-overflow-scrolling:touch}
   .jump::-webkit-scrollbar{display:none}
   .jump a{flex:0 0 auto;text-decoration:none;color:var(--ink2);font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:999px;background:var(--paper)}
-  .jump a[aria-current="true"]{background:var(--btn);color:var(--btnText)}
+  .nav .jump a:hover{color:var(--ink2)}
+  /* Stronger than the desktop hover colour, which phones keep after a tap (that made the active pill blank). */
+  .nav .jump a[aria-current="true"],.nav .jump a[aria-current="true"]:hover{background:var(--btn);color:var(--btnText)}
   .nav .wrap{height:56px}
   .getbar{display:flex;align-items:center;gap:12px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;
     background:var(--paper);border-radius:999px;padding:6px 18px 6px 6px;box-shadow:0 14px 40px -10px rgba(23,25,43,.45);
