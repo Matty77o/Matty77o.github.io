@@ -520,6 +520,35 @@ footer .fine-print{display:block;margin-top:34px;font-size:.85rem}
 /* Skip link */
 .skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--btn);color:var(--btnText);padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
+
+/* ===== App-like motion (all switched off for "reduce motion") ===== */
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.9,.25,1.15)}
+.reveal.in{opacity:1;transform:none}
+.btn,.ftabs button,.jump a,.plan,.lemy-more figure,.faq summary{transition:transform .18s cubic-bezier(.3,1.4,.5,1),background-color .25s,color .25s,box-shadow .25s}
+.btn:active,.ftabs button:active,.jump a:active,.faq summary:active{transform:scale(.95)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(23,25,43,.55)}
+.plan:hover,.lemy-more figure:hover{transform:translateY(-6px)}
+/* tabs: a pill that slides to the chosen tab */
+.ftabs,.jump{position:relative}
+.ftabs .thumb,.jump .thumb{position:absolute;top:0;left:0;height:0;border-radius:999px;background:var(--btn);z-index:0;pointer-events:none;
+  transition:transform .45s cubic-bezier(.3,1.25,.4,1),width .45s cubic-bezier(.3,1.25,.4,1),height .3s}
+.ftabs.slide button,.jump.slide a{position:relative;z-index:1}
+.ftabs.slide button[aria-selected="true"],.nav .jump.slide a[aria-current="true"],.nav .jump.slide a[aria-current="true"]:hover{background:transparent;color:var(--btnText)}
+/* tab panels slide in from the side you moved to */
+.fpanel.enter-r .fphone{animation:inR .55s cubic-bezier(.2,.9,.25,1.1)}
+.fpanel.enter-l .fphone{animation:inL .55s cubic-bezier(.2,.9,.25,1.1)}
+.fpanel.enter-r .ftext,.fpanel.enter-l .ftext{animation:fadein .45s ease}
+@keyframes inR{from{opacity:0;transform:translateX(60px) rotate(3deg) scale(.94)}}
+@keyframes inL{from{opacity:0;transform:translateX(-60px) rotate(-3deg) scale(.94)}}
+/* phones float gently, like they're being held */
+.hero .phone,.fphone .phone{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero .phone{transition:transform .4s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+/* the bar at the top gains a shadow once you scroll */
+.nav{transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
+.proof b{display:inline-block}
+.proof b.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 </style>
 </head>
 <body>
@@ -1053,6 +1082,59 @@ const PLAY_URL = '';
     nf.querySelector('span').textContent = n === 0 ? "Lemy's having the day off. So should you." : `${fmt(date)}, ${n === 1 ? 'tomorrow' : 'in ' + n + ' days'}. Lemy gives you the day off.`;
     document.getElementById('soonList').innerHTML = next.slice(1, 4).map(([nm, em, d]) => `<li>${em} ${nm}: ${fmt(d)}</li>`).join('');
   }
+})();
+</script>
+<script>
+/* App-like motion: reveals, sliding tab pills, panel slides, a tilting phone, counters. Nothing runs with "reduce motion". */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Things rise into place as they come on screen (a little one after another).
+  const sel = 'section h2, .lead, .fpanels, .lemy-more figure, .plans .plan, .story, .privacy-card, .faq details, .calc .grid > *, .final h2, .final .ctas, .proof .wrap > div';
+  const items = [...document.querySelectorAll(sel)];
+  items.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const sibs = [...e.target.parentElement.children].filter(x => x.classList.contains('reveal'));
+    e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target), 5) * 70 + 'ms';
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.matches('.proof .wrap > div')) { const b = e.target.querySelector('b'); setTimeout(() => b && b.classList.add('pop'), 200); }
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  items.forEach(el => io.observe(el));
+
+  // A pill that slides between tabs, like a phone app.
+  const slider = (bar, items, isOn) => {
+    if (!bar) return;
+    const thumb = document.createElement('span'); thumb.className = 'thumb'; bar.prepend(thumb); bar.classList.add('slide');
+    const place = () => { const on = items().find(isOn); if (!on) { thumb.style.height = '0'; return; }
+      thumb.style.width = on.offsetWidth + 'px'; thumb.style.height = on.offsetHeight + 'px';
+      thumb.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`; };
+    new MutationObserver(place).observe(bar, { attributes: true, subtree: true, attributeFilter: ['aria-selected', 'aria-current'] });
+    addEventListener('resize', place); setTimeout(place, 50); place();
+  };
+  const ft = document.querySelector('.ftabs');
+  slider(ft, () => [...ft.querySelectorAll('button')], b => b.getAttribute('aria-selected') === 'true');
+  const jp = document.querySelector('.nav .jump');
+  if (jp) slider(jp, () => [...jp.querySelectorAll('a')], a => a.getAttribute('aria-current') === 'true');
+
+  // Feature panels slide in from the side of the tab you picked.
+  if (ft) { const tabs = [...ft.querySelectorAll('button')]; let last = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+    tabs.forEach((b, i) => b.addEventListener('click', () => {
+      const panel = document.getElementById(b.getAttribute('aria-controls')); if (!panel || i === last) return;
+      panel.classList.remove('enter-r', 'enter-l'); void panel.offsetWidth; panel.classList.add(i > last ? 'enter-r' : 'enter-l'); last = i; })); }
+
+  // The hero phone tilts towards your pointer (computers only).
+  const hp = document.querySelector('.hero .phone');
+  if (hp && matchMedia('(hover: hover)').matches) {
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      hp.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`; });
+    hero.addEventListener('pointerleave', () => hp.style.transform = '');
+  }
+
+  // A shadow under the top bar once the page moves.
+  const nav = document.querySelector('.nav');
+  const sc = () => nav && nav.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', sc, { passive: true }); sc();
 })();
 </script>
 </body>
