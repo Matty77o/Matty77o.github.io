@@ -86,8 +86,10 @@ footer a{color:inherit}
     <li><a href="#update"><span aria-hidden="true">🔄</span>Update Lemy</a></li>
     <li><a href="#shops"><span aria-hidden="true">🛒</span>Lemy in shop and takeaway apps</a></li>
     <li><a href="#health"><span aria-hidden="true">👟</span>Steps from Samsung Health or Google Fit</a></li>
-    <li><a href="#ai"><span aria-hidden="true">📷</span>Turn on AI photos and ideas</a></li>
-    <li><a href="#friends"><span aria-hidden="true">👫</span>Start a friend group</a></li>
+    <li><a href="#worker"><span aria-hidden="true">🧰</span>Set up your Lemy Worker</a></li>
+    <li><a href="#ai"><span aria-hidden="true">📷</span>AI photos and ideas</a></li>
+    <li><a href="#voice"><span aria-hidden="true">🗣️</span>Lemy's natural voice</a></li>
+    <li><a href="#friends"><span aria-hidden="true">👫</span>Friend groups</a></li>
     <li><a href="#plus"><span aria-hidden="true">⭐</span>Use an access code for Plus</a></li>
     <li><a href="#backup"><span aria-hidden="true">💾</span>Back up and restore</a></li>
   </ul>
@@ -156,21 +158,18 @@ footer a{color:inherit}
     </div>
   </details>
 
-  <!-- ===================== AI ===================== -->
-  <details class="guide" id="ai">
-    <summary><h2>Turn on AI photos and ideas</h2><p>Optional and free. About 10 minutes, once.</p></summary>
+  <!-- ===================== Worker ===================== -->
+  <details class="guide" id="worker">
+    <summary><h2>Set up your Lemy Worker</h2><p>Free, about 10 minutes, once. Needed for any of the three extras below.</p></summary>
     <div class="body">
-      <h3>What it does</h3>
+      <h3>What it's for</h3>
+      <p>Your Lemy Worker is a small helper that runs on your own free <strong>Cloudflare</strong> account, not on a Lemy server. It can do three things, and each one is optional. Switch on whichever you want, in any order, and each works without the others:</p>
       <ul>
-        <li><strong>Photo of your plate:</strong> Lemy names the foods and guesses how much is there.</li>
-        <li><strong>Photo of a menu:</strong> Lemy reads the dishes, and any calories printed on it.</li>
-        <li><strong>Type a list:</strong> in the meal scheduler, type "chippy Friday, pizza Saturday" and Lemy works it out.</li>
-        <li><strong>Recipe ideas:</strong> fresh dinner ideas in the meal planner, from foods you like.</li>
+        <li><a href="#ai"><strong>AI photos and ideas</strong></a>: photos of your plate or a menu, typed lists, recipe ideas.</li>
+        <li><a href="#voice"><strong>Lemy's natural voice</strong></a> (Plus): Lemy talks in a real-sounding voice.</li>
+        <li><a href="#friends"><strong>Friend groups</strong></a>: race other households in challenges.</li>
       </ul>
-      <p>The AI only names foods. The calories always come from UK food data, and you check everything before it's logged.</p>
-
-      <h3>Why there's a setup</h3>
-      <p>The AI runs on your own free <strong>Cloudflare</strong> account, not on a Lemy server. That way your photos only go to your own account, and nobody pays for anyone else's. You'll make the account, paste in Lemy's code, then give Lemy the address and a password.</p>
+      <p>This guide makes the Worker and gives it a password. Then follow the guide for each extra you want.</p>
       <div class="tip"><strong>Easiest on a computer or tablet.</strong>A phone works too. Keep this page open in one tab and Cloudflare in another.</div>
 
       <h3>Part 1: Make a free Cloudflare account</h3>
@@ -182,7 +181,6 @@ footer a{color:inherit}
       </ol>
 
       <h3>Part 2: Make your Worker</h3>
-      <p>A "Worker" is a small program that runs on Cloudflare. This one is Lemy's AI helper.</p>
       <ol class="steps">
         <li>In Cloudflare, open <b class="ui">Workers &amp; Pages</b>. It's in the menu down the left side. On a phone, tap the <b class="ui">☰</b> menu button first.</li>
         <li>If it asks you to pick a name for your <b class="ui">workers.dev</b> address, type something like your name, and confirm.</li>
@@ -196,13 +194,12 @@ footer a{color:inherit}
         <li>Tap <b class="ui">Deploy</b> at the top right. Wait until it says it's deployed.</li>
       </ol>
 
-      <h3>Part 3: Give it the AI and a password</h3>
+      <h3>Part 3: Give it a password</h3>
       <ol class="steps">
-        <li>Go back to your Worker's page (tap <b class="ui">lemy-ai</b> at the top), then tap <b class="ui">Settings</b>.</li>
-        <li>Find <b class="ui">Bindings</b> and tap <b class="ui">Add</b>. Choose <b class="ui">Workers AI</b>. Where it asks for a variable name, type <b class="ui">AI</b> in capital letters. Tap <b class="ui">Add binding</b> (or <b class="ui">Deploy</b>).</li>
-        <li>Make a password for Lemy with this button, and copy it. Also write it down or keep it in a note: you'll need it again in a minute.
+        <li>Make a password for Lemy with this button, and copy it. Also keep it in a note: you'll need it again in a minute.
           <div class="tool"><button class="btn" type="button" id="makePw">Make a password</button><code class="out" id="pw" hidden></code><button class="btn light" type="button" id="copyPw" hidden style="margin-top:10px;width:100%">Copy the password</button><div class="done" id="pwDone" aria-live="polite"></div></div></li>
-        <li>Still in <b class="ui">Settings</b>, find <b class="ui">Variables and Secrets</b> and tap <b class="ui">Add</b>.</li>
+        <li>Go back to your Worker's page (tap <b class="ui">lemy-ai</b> at the top), then tap <b class="ui">Settings</b>.</li>
+        <li>Find <b class="ui">Variables and Secrets</b> and tap <b class="ui">Add</b>.</li>
         <li>Set <b class="ui">Type</b> to <b class="ui">Secret</b>. For the <b class="ui">Variable name</b> type <b class="ui">APP_KEY</b> (capitals, with the line between the words). For the <b class="ui">Value</b>, paste the password.</li>
         <li>Tap <b class="ui">Deploy</b>.</li>
         <li>Copy your Worker's address. It's on the Worker's page, and looks like <b class="ui">https://lemy-ai.yourname.workers.dev</b>.</li>
@@ -211,11 +208,52 @@ footer a{color:inherit}
       <h3>Part 4: Put it into Lemy</h3>
       <ol class="steps">
         <li>On your phone, open Lemy, tap <b class="ui">Me</b>, then <b class="ui">AI photos and ideas</b>.</li>
-        <li>Scroll down to the box called <b class="ui">AI photos and ideas</b>.</li>
         <li>Paste the address into <b class="ui">Worker address</b>, and the password into <b class="ui">Password (APP_KEY)</b>.</li>
-        <li>Tap <b class="ui">Save and test</b>. It should say <b class="ui">Works</b> in green.</li>
-        <li>Tap <b class="ui">Set up photo logging</b>, once. It should say <b class="ui">Licence accepted</b>. That's it, you're done.</li>
+        <li>Tap <b class="ui">Save and test</b>. It should say <b class="ui">Works</b>, with a ✓ or ✗ next to each extra. They'll all have a ✗ for now: that's right, you haven't switched any on yet.</li>
+        <li>Now follow the guide for each extra you want. After each one, tap <b class="ui">Test</b> again and its ✗ turns into a ✓.</li>
       </ol>
+
+      <h3>Updating the Worker's code</h3>
+      <p>If you set your Worker up before 29 December 2026, put the newest code in so each extra can be switched on by itself: <b class="ui">Edit code</b>, delete everything, paste this in, then <b class="ui">Deploy</b>.</p>
+      <div class="tool"><button class="btn light copyWorker" type="button">Copy the newest Lemy code</button><div class="done" aria-live="polite"></div></div>
+
+      <h3>Does it cost anything?</h3>
+      <p>No. Cloudflare's free plan covers a person or a family. If a day's free AI allowance is ever used up, the AI and voice just pause until it resets overnight. You're never charged unless you choose to upgrade your Cloudflare plan yourself.</p>
+
+      <h3>If something goes wrong</h3>
+      <dl class="trouble">
+        <dt>It says "Wrong or missing key"</dt><dd>The password in Lemy doesn't match the one in Cloudflare. Paste the same password into both again, and tap Deploy in Cloudflare.</dd>
+        <dt>It says "Couldn't connect"</dt><dd>Check the address starts with https:// and ends with workers.dev, with no spaces.</dd>
+        <dt>No ✓ or ✗ list, just "Works"</dt><dd>The Worker has older code. See "Updating the Worker's code" above.</dd>
+        <dt>Still stuck?</dt><dd><a href="https://github.com/Matty77o/Lemy/issues">Ask for help</a> and say which step you're on.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <!-- ===================== AI ===================== -->
+  <details class="guide" id="ai">
+    <summary><h2>AI photos and ideas</h2><p>Optional extra for your Lemy Worker. About 2 minutes.</p></summary>
+    <div class="body">
+      <h3>What it does</h3>
+      <ul>
+        <li><strong>Photo of your plate:</strong> Lemy names the foods and guesses how much is there.</li>
+        <li><strong>Photo of a menu:</strong> Lemy reads the dishes, and any calories printed on it.</li>
+        <li><strong>Type a list:</strong> in the meal scheduler, type "chippy Friday, pizza Saturday" and Lemy works it out.</li>
+        <li><strong>Recipe ideas:</strong> fresh dinner ideas in the meal planner, from foods you like.</li>
+      </ul>
+      <p>The AI only names foods. The calories always come from UK food data, and you check everything before it's logged. Your photos go only to your own Cloudflare account.</p>
+
+      <h3>You'll need</h3>
+      <p>Your Lemy Worker set up. If it isn't, follow <a href="#worker">Set up your Lemy Worker</a> first.</p>
+
+      <h3>Switch it on</h3>
+      <ol class="steps">
+        <li>In Cloudflare, open <b class="ui">Workers &amp; Pages</b>, tap your Lemy Worker, then <b class="ui">Settings</b>.</li>
+        <li>Find <b class="ui">Bindings</b> and tap <b class="ui">Add</b>. Choose <b class="ui">Workers AI</b>. Where it asks for a variable name, type <b class="ui">AI</b> in capital letters. Tap <b class="ui">Add binding</b> (or <b class="ui">Deploy</b>).</li>
+        <li>In Lemy, go to <b class="ui">Me</b> → <b class="ui">AI photos and ideas</b> and tap <b class="ui">Test</b>. <b class="ui">AI photos and ideas</b> should now have a ✓.</li>
+        <li>Tap <b class="ui">Set up photo logging</b>, once. It should say <b class="ui">Licence accepted</b>.</li>
+      </ol>
+      <div class="tip"><strong>The same switch turns on the voice.</strong>Lemy's natural voice uses the same AI. To keep the photos and ideas but not the voice, see <a href="#voice">Lemy's natural voice</a>.</div>
 
       <h3>Using it</h3>
       <ul>
@@ -224,31 +262,62 @@ footer a{color:inherit}
         <li><strong>Type a list:</strong> in the meal and exercise scheduler.</li>
       </ul>
 
-      <h3>Does it cost anything?</h3>
-      <p>No. Cloudflare's free plan includes a daily AI allowance, which is plenty for a person or a family. If you ever use it all up, the AI just pauses until it resets overnight. You're never charged unless you choose to upgrade your Cloudflare plan yourself.</p>
+      <h3>Turning it off</h3>
+      <p>Keep the voice but switch off photos and ideas: in your Worker's <b class="ui">Settings</b> → <b class="ui">Variables and Secrets</b>, add a <b class="ui">Text</b> variable called <b class="ui">AI_TOOLS</b> with the value <b class="ui">off</b>, then <b class="ui">Deploy</b>. To switch off everything AI, delete the <b class="ui">AI</b> binding instead.</p>
 
       <h3>If something goes wrong</h3>
       <dl class="trouble">
-        <dt>It says "Wrong or missing key"</dt><dd>The password in Lemy doesn't match the one in Cloudflare. Paste the same password into both again, and tap Deploy in Cloudflare.</dd>
-        <dt>It says "Couldn't connect"</dt><dd>Check the address starts with https:// and ends with workers.dev, with no spaces.</dd>
-        <dt>It says "unavailable right now"</dt><dd>Check the binding is called AI in capitals (Part 3, step 2). Or the day's free allowance is used up: try again tomorrow.</dd>
-        <dt>Still stuck?</dt><dd><a href="https://github.com/Matty77o/Lemy/issues">Ask for help</a> and say which step you're on.</dd>
+        <dt>It says AI photos and ideas aren't switched on</dt><dd>Check the binding is called AI in capitals, and that there's no AI_TOOLS variable set to off. Tap Deploy, then Test in Lemy.</dd>
+        <dt>It says "unavailable right now"</dt><dd>The day's free allowance is probably used up. Try again tomorrow.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <!-- ===================== Voice ===================== -->
+  <details class="guide" id="voice">
+    <summary><h2>Lemy's natural voice</h2><p>Optional extra for your Lemy Worker, with Lemy Plus. About 2 minutes.</p></summary>
+    <div class="body">
+      <h3>What it does</h3>
+      <p>Lemy reads his reminders and speech bubbles out in a real-sounding voice, with six to choose from. Without it, Lemy uses the best voice your phone has, which works with no setup at all.</p>
+
+      <h3>You'll need</h3>
+      <ul>
+        <li>Lemy Plus.</li>
+        <li>Your Lemy Worker set up. If it isn't, follow <a href="#worker">Set up your Lemy Worker</a> first.</li>
+      </ul>
+
+      <h3>Switch it on</h3>
+      <ol class="steps">
+        <li>If you've already switched on <a href="#ai">AI photos and ideas</a>, the voice is already on: skip to step 4.</li>
+        <li>In Cloudflare, open <b class="ui">Workers &amp; Pages</b>, tap your Lemy Worker, then <b class="ui">Settings</b>.</li>
+        <li>Find <b class="ui">Bindings</b> and tap <b class="ui">Add</b>. Choose <b class="ui">Workers AI</b>, type <b class="ui">AI</b> in capitals as the variable name, and tap <b class="ui">Add binding</b> (or <b class="ui">Deploy</b>). Want the voice but not photos and ideas? Also add a <b class="ui">Text</b> variable called <b class="ui">AI_TOOLS</b> with the value <b class="ui">off</b>.</li>
+        <li>In Lemy, go to <b class="ui">Me</b> → <b class="ui">AI photos and ideas</b> and tap <b class="ui">Test</b>. <b class="ui">Lemy's natural voice</b> should have a ✓.</li>
+        <li>Then go to <b class="ui">Me</b> → <b class="ui">Sound and voice</b>, switch on <b class="ui">Lemy talks</b> and pick <b class="ui">Natural (AI)</b>.</li>
+      </ol>
+
+      <h3>Turning it off</h3>
+      <p>In Lemy, pick <b class="ui">Phone voice</b> in <b class="ui">Sound and voice</b>. To switch it off in the Worker itself (and keep photos and ideas), add a <b class="ui">Text</b> variable called <b class="ui">VOICE</b> with the value <b class="ui">off</b>, then <b class="ui">Deploy</b>.</p>
+
+      <h3>If something goes wrong</h3>
+      <dl class="trouble">
+        <dt>The Natural (AI) choice is greyed out</dt><dd>Tap Test in Me → AI photos and ideas. If the voice has a ✗, check the AI binding and that there's no VOICE variable set to off.</dd>
+        <dt>Lemy uses the phone voice anyway</dt><dd>The day's free allowance may be used up, or the phone was offline. Lemy switches back to the natural voice by himself next time.</dd>
       </dl>
     </div>
   </details>
 
   <!-- ===================== Friend groups ===================== -->
   <details class="guide" id="friends">
-    <summary><h2>Start a friend group</h2><p>Race other households. About 5 minutes, once. Only the person starting the group does this.</p></summary>
+    <summary><h2>Friend groups</h2><p>Optional extra for your Lemy Worker. About 5 minutes. Only the person starting the group does this.</p></summary>
     <div class="body">
       <h3>What it does</h3>
-      <p>Challenges already work between everyone in your household. A friend group lets other households join in too. Nobody shares a password or database login: the group lives on your Lemy Worker (the same one as AI photos), and each phone's numbers are locked with the group code before they leave the phone, so even the Worker can't read them.</p>
+      <p>Challenges already work between everyone in your household. A friend group lets other households join in too. It doesn't need the AI at all. Nobody shares a password or database login: the group lives on your Lemy Worker, and each phone's numbers are locked with the group code before they leave the phone, so even the Worker can't read them.</p>
       <p>Only challenge numbers are shared: steps, calories burnt from activity, workout minutes, distance and workouts, with a first name. Never food, weight, health, or your lists and recipes.</p>
 
       <h3>You'll need</h3>
       <ul>
         <li>Household sync set up in Lemy.</li>
-        <li>Your Lemy Worker already working. If it isn't, follow <a href="#ai">Turn on AI photos and ideas</a> first.</li>
+        <li>Your Lemy Worker set up. If it isn't, follow <a href="#worker">Set up your Lemy Worker</a> first.</li>
       </ul>
 
       <h3>Part 1: give your Worker somewhere to keep the scores</h3>
@@ -263,18 +332,10 @@ footer a{color:inherit}
         <li>On the left, tap <b class="ui">Workers &amp; Pages</b>, then tap your Lemy Worker.</li>
         <li>Tap <b class="ui">Settings</b> (or <b class="ui">Bindings</b>), find <b class="ui">Bindings</b> and tap <b class="ui">Add</b>.</li>
         <li>Choose <b class="ui">KV namespace</b>. Where it asks for a variable name, type <b class="ui">FRIENDS</b> in capital letters. Pick <b class="ui">lemy-friends</b> from the list. Tap <b class="ui">Add binding</b> (or <b class="ui">Deploy</b>).</li>
+        <li>In Lemy, go to <b class="ui">Me</b> → <b class="ui">AI photos and ideas</b> and tap <b class="ui">Test</b>. <b class="ui">Friend groups</b> should have a ✓.</li>
       </ol>
 
-      <h3>Part 3: update the Worker's code</h3>
-      <p>The newest Lemy code knows about friend groups. If you set your Worker up before 28 December 2026, put the new code in:</p>
-      <ol class="steps">
-        <li>In your Worker, tap <b class="ui">Edit code</b>.</li>
-        <li>Delete everything in the box, then paste in the new code.
-          <div class="tool"><button class="btn" type="button" id="copyFriendsCode">Copy the Lemy code</button><div class="done" id="friendsCopied" aria-live="polite"></div></div></li>
-        <li>Tap <b class="ui">Deploy</b>.</li>
-      </ol>
-
-      <h3>Part 4: start the group in Lemy</h3>
+      <h3>Part 3: start the group in Lemy</h3>
       <ol class="steps">
         <li>In Lemy, tap <b class="ui">Me</b>, then <b class="ui">Challenges</b>.</li>
         <li>Scroll to <b class="ui">Friend group</b> and tap <b class="ui">Start a group</b>.</li>
@@ -282,10 +343,13 @@ footer a{color:inherit}
         <li>Your friend opens Lemy → <b class="ui">Me</b> → <b class="ui">Challenges</b> → <b class="ui">Join with an invite</b>, and pastes the whole message. They don't need a Worker of their own.</li>
       </ol>
 
+      <h3>Turning it off</h3>
+      <p>Delete the <b class="ui">FRIENDS</b> binding from your Worker. Groups on it stop working; nothing else is affected.</p>
+
       <h3>If something goes wrong</h3>
       <dl class="trouble">
         <dt>It says friend groups aren't switched on</dt><dd>The storage isn't connected yet. Check Part 2: the variable name must be FRIENDS in capitals. Tap Deploy afterwards.</dd>
-        <dt>It says "Not found"</dt><dd>The Worker still has the old code. Do Part 3.</dd>
+        <dt>It says "Not found"</dt><dd>The Worker has older code. See "Updating the Worker's code" in <a href="#worker">Set up your Lemy Worker</a>.</dd>
         <dt>Your friend's invite says the group doesn't exist</dt><dd>Ask them to copy the whole message again; it must include the line starting LEMYFRIENDS2.</dd>
       </dl>
     </div>
@@ -354,11 +418,13 @@ footer a{color:inherit}
 </script>
 <script>
 (() => {
-  const b = document.getElementById('copyFriendsCode'), d = document.getElementById('friendsCopied');
-  if (!b) return;
-  b.addEventListener('click', async () => {
-    try { const t = await (await fetch('/lemy/worker.js', { cache: 'no-store' })).text(); await navigator.clipboard.writeText(t); d.textContent = 'Copied. Now paste it into Cloudflare.'; }
-    catch (e) { d.textContent = 'Couldn\'t copy. Open matty77o.github.io/lemy/worker.js and copy it from there.'; }
+  // Any other "copy the code" buttons (e.g. updating an older Worker)
+  document.querySelectorAll('.copyWorker').forEach(b => {
+    const d = b.parentElement.querySelector('.done');
+    b.addEventListener('click', async () => {
+      try { const t = await (await fetch('/lemy/worker.js', { cache: 'no-store' })).text(); await navigator.clipboard.writeText(t); d.textContent = '✓ Copied. Now paste it into Cloudflare.'; }
+      catch (e) { d.textContent = 'Couldn\'t copy. Open matty77o.github.io/lemy/worker.js and copy it from there.'; }
+    });
   });
 })();
 </script>
