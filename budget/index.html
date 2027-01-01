@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget: a household budget built round your paydays</title>
+<meta name="description" content="Budget plans your money payday by payday, so you always know what's spare. Coming soon for Android. Try the demo in your browser.">
+<link rel="canonical" href="https://matty77o.github.io/budget/">
+<link rel="icon" href="/budget/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Budget: every pound knows its payday">
+<meta property="og:description" content="A household budget built round when the money actually lands. Coming soon for Android. Try the demo.">
+<meta property="og:image" content="https://matty77o.github.io/budget/img/home-light.webp">
+<meta property="og:url" content="https://matty77o.github.io/budget/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF1F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151826" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#EEF1F7;--paper:#FFFFFF;--ink:#17192B;--ink2:#4A4E66;--line:#DCE1EE;
+  --gold:#F2B24F;--goldInk:#17192B;--teal:#2BB38A;--blue:#3E7BFA;--btn:#17192B;--btnText:#FFFFFF;
+  --display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{--mist:#151826;--paper:#20243A;--ink:#EEF0F8;--ink2:#A9AEC8;--line:#2C3150;--blue:#8DB0FF;--btn:#EEF0F8;--btnText:#151826}
+  .nav{background:rgba(21,24,38,.86)!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;line-height:1.02;margin:0}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);font-variation-settings:"wdth" 88;max-width:16ch}
+h3{font-size:1.35rem;letter-spacing:-0.01em;line-height:1.2}
+p{margin:0 0 1em;max-width:60ch}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(238,241,247,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.35rem var(--display);color:var(--ink);text-decoration:none;letter-spacing:-0.02em}
+.brand img{width:38px;height:38px}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{color:var(--ink2);text-decoration:none;font-weight:700}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--btn);color:var(--btnText);text-decoration:none;font:700 1.05rem var(--body);padding:15px 24px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn.small{padding:10px 18px;font-size:.95rem}
+.soon{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink2);font-weight:700}
+.soon b{background:var(--gold);color:var(--goldInk);font-size:.8rem;padding:3px 10px;border-radius:999px}
+@media (max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:40px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,5.6rem);font-variation-settings:"wdth" 82;letter-spacing:-0.045em;line-height:.95}
+.hero h1 .pay{display:block;color:var(--ink2)}
+.hero .lead{font-size:1.25rem;color:var(--ink2);margin:22px 0 28px;max-width:34ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.phones{position:relative;height:700px}
+.phone{position:absolute;width:280px;border-radius:40px;padding:9px;background:#0E101C;box-shadow:0 40px 80px -40px rgba(23,25,43,.6)}
+.phone picture{display:block}
+.phone img{border-radius:32px;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.phone.a{left:6%;top:0;transform:rotate(-4deg);z-index:2}
+.phone.b{right:2%;top:60px;transform:rotate(5deg)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phones{height:560px;max-width:520px;margin:0 auto;width:100%}.phone{width:230px}}
+@media (max-width:460px){.phones{height:470px}.phone{width:190px;border-radius:30px;padding:7px}.phone img{border-radius:24px}}
+
+/* the payday strip: what the idea looks like */
+.strip{background:var(--paper);border-radius:32px;padding:28px}
+.strip h2{font-size:clamp(1.8rem,3.6vw,2.6rem);max-width:none;margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.day{border-radius:22px;padding:18px;background:var(--mist);position:relative;overflow:hidden}
+.day .d{font:800 2rem/1 var(--display)}
+.day .n{font-weight:700;color:var(--ink2);font-size:.95rem}
+.day .s{margin-top:22px;font-size:.85rem;color:var(--ink2)}
+.day .v{font:800 1.5rem var(--display)}
+.day.next{box-shadow:inset 0 0 0 2px var(--gold)}
+@media (max-width:760px){.days{grid-template-columns:repeat(2,1fr)}}
+
+/* features */
+section{padding:88px 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:64px}
+.feat:nth-child(even) .shot{order:-1}
+.feat .shot{justify-self:center}
+.feat .phone{position:relative;width:270px;transform:none}
+.feat h3{font-size:clamp(1.7rem,3.2vw,2.3rem);margin-bottom:14px;max-width:18ch}
+.feat p{color:var(--ink2)}
+.feat ul{margin:0;padding-left:1.1em;color:var(--ink2)}
+.feat li{margin:6px 0}
+@media (max-width:860px){.feat{grid-template-columns:1fr;gap:28px}.feat:nth-child(even) .shot{order:0}}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.card{background:var(--paper);border-radius:26px;padding:24px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--ink2);margin:0;font-size:1rem}
+@media (max-width:860px){.more{grid-template-columns:1fr}}
+
+/* privacy */
+.dark{background:#17192B;color:#EEF0F8;border-radius:40px;margin:0 16px}
+.dark .wrap{padding-top:8px}
+.dark p{color:#A9AEC8}
+.dark .card{background:#20243A}
+.dark .card p{color:#A9AEC8}
+@media (prefers-color-scheme: dark){.dark{background:#0E101C}}
+
+/* setup */
+.steps{list-style:none;counter-reset:s;padding:0;margin:32px 0 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.steps li{counter-increment:s;background:var(--paper);border-radius:26px;padding:24px 24px 20px 76px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:22px;top:22px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--goldInk);font:800 1.15rem/38px var(--display);text-align:center}
+.steps h3{font-size:1.2rem;margin-bottom:8px}
+.steps p{color:var(--ink2);margin:0;font-size:1rem}
+.steps code{font-size:.95em;background:var(--mist);padding:1px 6px;border-radius:6px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+/* faq */
+details{background:var(--paper);border-radius:22px;padding:4px 22px;margin-top:12px}
+summary{cursor:pointer;font:700 1.1rem var(--body);padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 1.4rem/1 var(--display);color:var(--ink2)}
+details[open] summary::after{content:"−"}
+details p{color:var(--ink2)}
+
+.end{text-align:center}
+.end h2{margin:0 auto 18px;max-width:18ch}
+.end .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink2);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:inherit}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn:hover{filter:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/budget/"><img src="/budget/icon.svg" alt="" width="38" height="38">Budget</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#afford">Can we afford it?</a><a href="#setup">Set it up</a><a href="#faq">Questions</a></nav>
+  <a class="btn small" href="/budget/demo/">Try the demo</a>
+</div></header>
+
+<main>
+<section class="hero" style="padding-top:40px">
+  <div class="wrap">
+    <div>
+      <h1>Every pound knows its payday.<span class="pay"> Even the food money.</span></h1>
+      <p class="lead">A household budget built round when your money actually lands: wages, Universal Credit, Child Benefit. Each payday gets its own bills and food, so you can see what's really spare.</p>
+      <div class="ctas">
+        <a class="btn" href="/budget/demo/">Try the demo</a>
+        <span class="soon">Android app <b>Coming soon</b></span>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone a"><picture><source srcset="/budget/img/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="/budget/img/home-light.webp" alt="" width="390" height="844"></picture></div>
+      <div class="phone b"><picture><source srcset="/budget/img/paydays-dark.webp" media="(prefers-color-scheme: dark)"><img src="/budget/img/paydays-light.webp" alt="" width="390" height="844" loading="lazy"></picture></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="how">
+  <div class="strip">
+    <h2>Months don't pay the bills. Paydays do.</h2>
+    <p style="color:var(--ink2)">Money arrives on different days, so Budget plans one payday at a time. Rent comes out of the payday before it's due, food is split by week, and whatever's left is spare.</p>
+    <div class="days">
+      <div class="day"><div class="d">4</div><div class="n">Child Benefit</div><div class="s">spare</div><div class="v">£17.40</div></div>
+      <div class="day next"><div class="d">9</div><div class="n">Universal Credit</div><div class="s">spare</div><div class="v">£172.50</div></div>
+      <div class="day"><div class="d">15</div><div class="n">Jo's wages</div><div class="s">spare</div><div class="v">£840.26</div></div>
+      <div class="day"><div class="d">28</div><div class="n">Sam's wages</div><div class="s">spare</div><div class="v">£311.00</div></div>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <h2>Everything the month throws at you, sorted.</h2>
+
+    <div class="feat">
+      <div>
+        <h3>Food money that carries over.</h3>
+        <p>Food is a weekly pot, not a tick box. Spends come off what's left, the oldest week first, and anything you don't spend rolls on to next week instead of vanishing.</p>
+        <ul><li>Only your big weekly shop comes off by itself</li><li>Top-ups count as part of their week</li><li>See exactly what's left of each week</li></ul>
+      </div>
+      <div class="shot"><div class="phone"><picture><source srcset="/budget/img/pot-dark.webp" media="(prefers-color-scheme: dark)"><img src="/budget/img/pot-light.webp" alt="Editing a weekly food pot that carries over" width="390" height="844" loading="lazy"></picture></div></div>
+    </div>
+
+    <div class="feat">
+      <div>
+        <h3>Spends sorted as they happen.</h3>
+        <p>On Android, when your banking app tells you you've spent something, Budget pops up over it and asks what it was. One tap and it's in the right place, with a coin-drop sound so you know without looking.</p>
+        <ul><li>Pot moves, duplicates and money you're just moving are ignored</li><li>Taxis go straight in, no questions</li><li>Something not in the budget goes where there's money for it</li></ul>
+      </div>
+      <div class="shot"><div class="phone"><picture><source srcset="/budget/img/paydays-dark.webp" media="(prefers-color-scheme: dark)"><img src="/budget/img/paydays-light.webp" alt="A payday with its outgoings and what's spare" width="390" height="844" loading="lazy"></picture></div></div>
+    </div>
+
+    <div class="feat" id="afford">
+      <div>
+        <h3>"Can we afford it?" Answered properly.</h3>
+        <p>Type what you want and the price. Budget finds the first payday that covers it outright, or how it would fit on pay-later like Clearpay or Zilch, without leaving any payday short.</p>
+        <ul><li>Set up the pay-later you use: how many payments, how far apart, the fee and your limit</li><li>Each payment is covered before it's taken, and it never goes over your limit</li><li>Urgent? It rearranges plans not made yet, moves savings and holds spare so you can buy on the next payday</li></ul>
+      </div>
+      <div class="shot"><div class="phone"><picture><source srcset="/budget/img/buy-dark.webp" media="(prefers-color-scheme: dark)"><img src="/budget/img/buy-light.webp" alt="The Can we afford it? planner showing a Clearpay plan" width="390" height="844" loading="lazy"></picture></div></div>
+    </div>
+
+    <div class="feat">
+      <div>
+        <h3>Know where it went.</h3>
+        <p>Tell Budget your balances now and then, and Insights shows how each account is doing, where the money went and what's coming up, all in sections you can fold away.</p>
+        <ul><li>Spots money that left without a ticked outgoing</li><li>Each account gets its own history, with the reason for every change</li><li>Thirty days with nothing unbudgeted earns you confetti</li></ul>
+      </div>
+      <div class="shot"><div class="phone"><picture><source srcset="/budget/img/insights-dark.webp" media="(prefers-color-scheme: dark)"><img src="/budget/img/insights-light.webp" alt="Insights showing balances over 30 days" width="390" height="844" loading="lazy"></picture></div></div>
+    </div>
+
+    <div class="more">
+      <div class="card"><h3>Two phones, one budget</h3><p>Both of you see every change, and each phone gets a layout that matches it: One UI on Samsung, Nothing OS on Nothing.</p></div>
+      <div class="card"><h3>Goals and savings</h3><p>Set something to save for and see when you'll get there. Savings can wait a payday when something urgent comes up, and they're still saved later.</p></div>
+      <div class="card"><h3>Widgets and reminders</h3><p>See what's spare from your home screen, and hear a different sound for paydays, reminders and spends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="privacy">
+  <div class="wrap">
+    <h2 style="color:#EEF0F8">Your money stays yours.</h2>
+    <p style="margin-top:16px">Budget doesn't log in to your bank. You tell it your balances, and on Android it can read your banking app's notifications to spot spends, only if you switch that on.</p>
+    <div class="more" style="margin-top:32px">
+      <div class="card"><h3 style="color:#EEF0F8">Encrypted on your phone</h3><p>Your budget is locked with a code only your phones have, before it's saved anywhere.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">No adverts, nothing sold</h3><p>Nothing you put in is sold or used for adverts.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">The web version forgets</h3><p>In a browser, nothing is kept once you close the tab. The demo works the same way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <h2>Set it up in ten minutes.</h2>
+    <p style="color:var(--ink2);margin-top:16px">Your budget is kept, encrypted, in a private GitHub repository that only you own. That's how both your phones stay in step, without a company holding your money details. You'll only need to do this once.</p>
+    <ol class="steps">
+      <li><h3>Get the app</h3><p>Install Budget on your Android phone when it's out. Until then, <a href="/budget/demo/">try the demo</a>.</p></li>
+      <li><h3>Make a free GitHub account</h3><p>If you don't have one, <a href="https://github.com/signup" rel="noopener">sign up at github.com</a>. It's free, and nobody can see your private repositories but you.</p></li>
+      <li><h3>Sign in from the app</h3><p>Open Budget, go to More, then Sync, and tap Sign in with GitHub. Enter the short code it shows you on the GitHub page that opens, and allow access.</p></li>
+      <li><h3>Choose where your budget is kept</h3><p>Tap Make one for me and Budget creates a private repository called <code>budget-data</code> in your account. Prefer to do it yourself? <a href="https://github.com/new?name=budget-data&amp;visibility=private" rel="noopener">Create a private repository</a>, then pick it in the app.</p></li>
+      <li><h3>Keep your budget code safe</h3><p>Budget locks everything with a 24-character code before it's saved. Write it down somewhere safe: without it, nobody can read your budget, not even you.</p></li>
+      <li><h3>Add your partner's phone</h3><p>In the app, tap Invite your partner to open your repository's access page on GitHub and add their account. On their phone they sign in, pick the same repository and enter the budget code (or use the one-time unlock link the app can send).</p></li>
+      <li><h3>Add your paydays</h3><p>Put in when money comes in and what goes out of each payday. Add the pay-later services you use, with how many payments they take, how far apart, the fee and your limit.</p></li>
+    </ol>
+    <p style="color:var(--ink2)">Want to look at what's stored? In the app, More, then Sync, then Open on GitHub takes you straight to your repository. The budget file there is encrypted, so it only makes sense inside the app.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions people ask.</h2>
+    <details><summary>When can I get it?</summary><p>Soon. It's being used every day by the family it was built for while the last rough edges come off. Until then, the demo shows everything it does.</p></details>
+    <details><summary>Is the demo real?</summary><p>It's the real app with a made-up household in it. Tick things, add outgoings, try the planner: nothing is saved and nothing leaves your browser. Close the tab and it starts fresh.</p></details>
+    <details><summary>Why GitHub?</summary><p>It gives you somewhere private to keep your budget that you own and control, for free, and lets two phones share it. Budget encrypts it before it gets there, so GitHub only ever sees scrambled data.</p></details>
+    <details><summary>Does it connect to my bank?</summary><p>No. You enter your balances yourself. On Android you can let it read your banking app's notifications so spends are caught as they happen.</p></details>
+    <details><summary>What phones will it work on?</summary><p>It's an Android app, and there's a web version you can use in any browser.</p></details>
+    <details><summary>Does it work with Universal Credit and Child Benefit?</summary><p>Yes. Any money that comes in on a set day can be a payday, whether that's wages, benefits or something else, and each one gets its own outgoings.</p></details>
+  </div>
+</section>
+
+<section class="end" style="padding-top:20px">
+  <div class="wrap">
+    <h2>See where your next payday goes.</h2>
+    <div class="ctas"><a class="btn" href="/budget/demo/">Try the demo</a><span class="soon">Android app <b>Coming soon</b></span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Budget, made by Matthew Wood in Aberdeen</span>
+  <span><a href="/">More apps</a> &nbsp; <a href="/budget/demo/">Demo</a></span>
+</div></footer>
+</body>
+</html>
