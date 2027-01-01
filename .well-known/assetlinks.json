@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "uk.matty77o.leanline",
+    "sha256_cert_fingerprints": ["E7:05:36:A0:E1:EA:3C:60:49:B4:45:F9:8F:BD:67:E9:7E:A5:FF:5F:82:9C:AC:29:E4:22:C4:BE:5C:B7:2D:55"]
+  }
+}]
