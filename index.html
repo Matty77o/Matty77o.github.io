@@ -41,12 +41,12 @@ h2{font:800 .95rem var(--body);color:var(--ink2);margin:56px 0 14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tags span{font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--mist)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:999px;background:var(--btn);color:var(--btnText);font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:13px 22px;border-radius:999px;background:var(--btn);color:var(--btnText);font-weight:700;text-decoration:none}
 .btn.light{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn:focus-visible,.app:focus-visible{outline:3px solid #3E7BFA;outline-offset:3px}
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink2);font-size:.95rem;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:inherit}
-@media (max-width:560px){main{padding-top:24px}h1{margin-top:36px}.app{grid-template-columns:1fr;padding:22px}.app img{width:72px;height:72px;border-radius:18px}.ctas .btn{flex:1}}
+@media (max-width:560px){main{padding-top:24px}h1{margin-top:36px}.app{grid-template-columns:1fr;padding:22px}.app img{width:72px;height:72px;border-radius:18px}.ctas .btn{flex:1;padding-inline:14px}}
 @media (prefers-reduced-motion: reduce){.app{transition:none}.app:hover{transform:none}}
 </style>
 </head>
@@ -79,10 +79,10 @@ footer a{color:inherit}
     <div>
       <h3>Budget</h3>
       <p>A household budget built round your paydays, with weekly food pots that carry over, spends sorted as they happen and a planner that tells you when you can afford it.</p>
-      <div class="tags"><span>Coming soon</span><span>Android</span><span>Encrypted</span><span>Made for two</span></div>
+      <div class="tags"><span>Coming soon</span><span>Android</span><span>Encrypted</span><span>Shared budgets</span></div>
       <div class="ctas">
         <a class="btn" href="/budget/">See Budget</a>
-        <a class="btn light" href="/budget/demo/">Try the demo</a>
+        <a class="btn light" href="/budget/demo/">Try demo</a>
       </div>
     </div>
   </div>
