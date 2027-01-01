@@ -154,7 +154,7 @@ footer a{color:inherit}
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/budget/"><img src="/budget/icon.svg" alt="" width="38" height="38">Budget</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#afford">Can we afford it?</a><a href="#premium">Premium</a><a href="#setup">Set it up</a><a href="#faq">Questions</a></nav>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#afford">Can we afford it?</a><a href="#premium">Premium</a><a href="#privacy">Privacy</a><a href="#setup">Set it up</a><a href="#faq">Questions</a></nav>
   <a class="btn small" href="/budget/demo/">Try the demo</a>
 </div></header>
 
@@ -204,8 +204,8 @@ footer a{color:inherit}
 
     <div class="feat">
       <div>
-        <h3>Spends sorted as they happen.</h3>
-        <p>On Android, when your banking app tells you you've spent something, Budget pops up over it and asks what it was. One tap and it's in the right place, with a coin-drop sound so you know without looking.</p>
+        <h3>Spends sorted as they happen.<span class="pbadge">Premium</span></h3>
+        <p>On Android, when a banking app you've ticked tells you you've spent something, Budget pops up over it and asks what it was. One tap and it's in the right place, with a coin-drop sound so you know without looking.</p>
         <ul><li>Pot moves, duplicates and money you're just moving are ignored</li><li>Taxis go straight in, no questions</li><li>Something not in the budget goes where there's money for it</li></ul>
       </div>
       <div class="shot"><div class="phone"><picture><source srcset="/budget/img/paydays-dark.webp" media="(prefers-color-scheme: dark)"><img src="/budget/img/paydays-light.webp" alt="A payday with its outgoings and what's spare" width="390" height="844" loading="lazy"></picture></div></div>
@@ -242,8 +242,8 @@ footer a{color:inherit}
 
 <section id="premium">
   <div class="wrap">
-    <h2>Free for one phone. Premium for two.</h2>
-    <p style="color:var(--ink2);margin-top:16px;max-width:60ch">Everything you need to run a budget on your own phone is free. Premium adds the things that need more: keeping two phones in step, and the planner that works out when you can afford something.</p>
+    <h2>Free to budget. Premium to do more.</h2>
+    <p style="color:var(--ink2);margin-top:16px;max-width:60ch">Everything you need to run a budget on your own phone is free. Premium adds the things that do the work for you: reading your banking apps, keeping two phones in step, and the planner that works out when you can afford something.</p>
     <div class="plans">
       <div class="plan free">
         <h3>Free</h3>
@@ -251,7 +251,7 @@ footer a{color:inherit}
         <ul>
           <li><strong>Paydays and outgoings</strong>Every payday with its own bills, and what's spare.</li>
           <li><strong>Food pots that carry over</strong>Weekly food money, with what's left rolling on.</li>
-          <li><strong>Spends sorted as they happen</strong>From your banking app's notifications, on Android.</li>
+                    <li><strong>Balances and the daily bank check</strong>Tell it what's in each account and it spots money that's gone missing.</li>
           <li><strong>Insights, goals and savings</strong>Where it went, and when you'll reach what you're saving for.</li>
           <li><strong>Your own rules for unbudgeted spending</strong>Levels, checks, 3rd party approval and consequences you set.</li>
         </ul>
@@ -260,6 +260,8 @@ footer a{color:inherit}
         <h3>Premium</h3>
         <p class="sub">For households who share the money.</p>
         <ul>
+          <li><strong>Bank connections</strong>Spends picked up from your banking apps' notifications the moment they happen, with a pop-up that asks what they were. You tick which apps it reads.</li>
+          <li><strong>Shop alerts</strong>Leave a shop you've saved and Budget asks if you spent anything.</li>
           <li><strong>Two phones, one budget</strong>Both phones stay in step, encrypted, through your own private GitHub storage. Tick something on one and it's ticked on the other.</li>
           <li><strong>"Can we afford it?"</strong>The first payday that covers it, or a pay-later plan that fits without leaving a payday short or going over a limit.</li>
           <li><strong>Urgent planning</strong>Moves plans not made yet, savings and holds so you can afford something you need now.</li>
@@ -273,11 +275,17 @@ footer a{color:inherit}
 <section class="dark" id="privacy">
   <div class="wrap">
     <h2 style="color:#EEF0F8">Your money stays yours.</h2>
-    <p style="margin-top:16px">Budget doesn't log in to your bank. You tell it your balances, and on Android it can read your banking app's notifications to spot spends, only if you switch that on.</p>
+    <p style="margin-top:16px;max-width:62ch">Budget has no server and no account with us. It doesn't log in to your bank. Your budget is locked on your phone before it goes anywhere, and the key to it never leaves your phones.</p>
     <div class="more" style="margin-top:32px">
-      <div class="card"><h3 style="color:#EEF0F8">Encrypted on your phone</h3><p>Your budget is locked with a code only your phones have, before it's saved anywhere.</p></div>
-      <div class="card"><h3 style="color:#EEF0F8">No adverts, nothing sold</h3><p>Nothing you put in is sold or used for adverts.</p></div>
-      <div class="card"><h3 style="color:#EEF0F8">The web version forgets</h3><p>In a browser, nothing is kept once you close the tab. The demo works the same way.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">Locked before it leaves</h3><p>Your budget and your receipt photos are encrypted with AES-256 on your phone. What's stored on GitHub is scrambled data that only your phones can open.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">A key only you have</h3><p>The key comes from a 24-character budget code, stretched with 310,000 rounds of PBKDF2 so it can't be guessed quickly. Nobody else has the code, including us, so keep it somewhere safe.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">Kept in the phone's vault</h3><p>On Android, the budget code and your GitHub sign-in are stored encrypted in the phone's secure key storage, not in plain files.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">Sharing the code safely</h3><p>To add your partner's phone, Budget sends a one-time link. The key is in the part of the link that never reaches a server, and it stops working after 24 hours.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">Bank apps read on the phone</h3><p>With bank connections on, Budget reads notifications only from the apps you tick. They're handled on the phone and never sent anywhere.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">Locked screen, no screenshots</h3><p>Lock the app with your fingerprint or face, and screenshots are blocked unless you allow them.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">No adverts, no tracking</h3><p>There are no adverts and no analytics. Nothing you put in is sold, shared or used to build a profile of you.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">The web version forgets</h3><p>In a browser nothing is kept once you close the tab, and the page is blocked from talking to anything except GitHub and the tools it needs to run. The demo works the same way.</p></div>
+      <div class="card"><h3 style="color:#EEF0F8">You share what you choose</h3><p>If you set up 3rd party approval, Budget packs up only that spend, its receipt and the budget, and you decide how and whether to send it.</p></div>
     </div>
   </div>
 </section>
@@ -303,8 +311,10 @@ footer a{color:inherit}
   <div class="wrap">
     <h2>Questions people ask.</h2>
     <details><summary>When can I get it?</summary><p>Soon. It's being used every day by the family it was built for while the last rough edges come off. Until then, the demo shows everything it does.</p></details>
-    <details><summary>What do I get for free?</summary><p>A full budget on one phone: paydays, outgoings, food pots, spends, insights, goals and your own rules for unbudgeted spending. Premium adds two-phone sync and the "Can we afford it?" planner.</p></details>
+    <details><summary>What do I get for free?</summary><p>A full budget on one phone: paydays, outgoings, food pots, balances, insights, goals and your own rules for unbudgeted spending. Premium adds bank connections, shop alerts, two-phone sync and the "Can we afford it?" planner.</p></details>
     <details><summary>Is the demo real?</summary><p>It's the real app with a made-up household in it. Tick things, add outgoings, try the planner: nothing is saved and nothing leaves your browser. Close the tab and it starts fresh.</p></details>
+    <details><summary>What happens if I lose the budget code?</summary><p>If a phone that's already set up still has it, you can see it again in More, then Privacy &amp; security. If every phone loses it, nobody can open the budget, not even us. That's the point of the lock, so write it down somewhere safe.</p></details>
+    <details><summary>Which banks does it work with?</summary><p>Bank connections read notifications, so they work with any banking or card app that tells you when you've spent something, like Monzo, Starling, Revolut and most high-street banks. You tick which apps it reads.</p></details>
     <details><summary>Why GitHub?</summary><p>It gives you somewhere private to keep your budget that you own and control, for free, and lets two phones share it. Budget encrypts it before it gets there, so GitHub only ever sees scrambled data.</p></details>
     <details><summary>Does it connect to my bank?</summary><p>No. You enter your balances yourself. On Android you can let it read your banking app's notifications so spends are caught as they happen.</p></details>
     <details><summary>What phones will it work on?</summary><p>It's an Android app, and there's a web version you can use in any browser.</p></details>
